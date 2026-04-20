@@ -1,0 +1,2 @@
+-- Initial schema migration placeholder.
+-- Add auth-aware tables, RLS policies, and indexes per feature rollout.
