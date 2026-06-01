@@ -30,9 +30,9 @@ export function HomePage() {
         <section className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent px-6 py-16 md:px-10">
           <div className="mx-auto max-w-2xl text-center">
             <h1 className="inline-block bg-black px-3 py-1 text-4xl font-extrabold leading-tight md:text-6xl">
-              Black-Belt
+              Think-Engineer
               <br />
-              Your coding skills
+              Not Just Coder
             </h1>
             <p className="mt-5 text-lg text-text-secondary">
               Get access to{" "}

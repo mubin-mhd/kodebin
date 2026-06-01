@@ -1,11 +1,12 @@
-import { useMemo } from "react";
-import { NavLink } from "react-router-dom";
+import { useMemo, useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   sidebarModeClasses,
   sidebarSlots,
   type SidebarMode,
 } from "@design-system/components/organisms/Sidebar/contract";
 import { cn } from "@design-system/utils";
+import { Avatar } from "@shared/ui/atoms/avatar";
 import {
   HomeIcon,
   CoursesIcon,
@@ -14,9 +15,11 @@ import {
   LoginIcon,
   SignupIcon,
 } from "@shared/ui/icons";
+import { useAuth } from "@hooks/useAuth.js";
 
 type MenuIconName =
   | "home"
+  | "playlist"
   | "courses"
   | "community"
   | "youtube"
@@ -33,11 +36,29 @@ type SidebarItem = {
 };
 
 type AppSidebarProps = {
+  className?: string;
   collapsed?: boolean;
+  onNavigate?: () => void;
+};
+
+type AuthUser = {
+  email?: string | null;
+  user_metadata?: {
+    avatar_url?: string;
+    full_name?: string;
+    name?: string;
+  };
 };
 
 const SIDEBAR_ITEMS: SidebarItem[] = [
   { id: "pro", icon: "home", label: "Home", path: "/", section: "top" },
+  {
+    id: "playlist",
+    icon: "playlist",
+    label: "Playlists",
+    path: "/playlist",
+    section: "top",
+  },
   {
     id: "courses",
     icon: "courses",
@@ -82,6 +103,8 @@ function MenuIcon({ icon }: { icon: MenuIconName }) {
   switch (icon) {
     case "home":
       return <HomeIcon className={iconClass} />;
+    case "playlist":
+      return <YoutubeIcon className={iconClass} />;
     case "courses":
       return <CoursesIcon className={iconClass} />;
     case "community":
@@ -118,8 +141,61 @@ function MenuItemIcon({
   );
 }
 
-export function AppSidebar({ collapsed = false }: AppSidebarProps) {
+function getProfileName(user: AuthUser | null): string {
+  if (!user) {
+    return "Kodebin User";
+  }
+
+  const fullName = user.user_metadata?.full_name?.trim();
+  if (fullName) {
+    return fullName;
+  }
+
+  const name = user.user_metadata?.name?.trim();
+  if (name) {
+    return name;
+  }
+
+  const emailLocalPart = user.email?.split("@")[0]?.trim();
+  if (emailLocalPart) {
+    return emailLocalPart;
+  }
+
+  return "Kodebin User";
+}
+
+function getInitials(name: string): string {
+  const cleaned = name.trim();
+  if (!cleaned) {
+    return "KB";
+  }
+
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length === 1) {
+    return parts[0].slice(0, 2).toUpperCase() || "KB";
+  }
+
+  return `${parts[0][0] ?? ""}${parts[1][0] ?? ""}`.toUpperCase() || "KB";
+}
+
+export function AppSidebar({
+  className,
+  collapsed = false,
+  onNavigate,
+}: AppSidebarProps) {
+  const { signOut, user } = useAuth() as {
+    signOut: () => Promise<{ error?: { message?: string } | null }>;
+    user: AuthUser | null;
+  };
+  const navigate = useNavigate();
   const mode: SidebarMode = collapsed ? "collapsed" : "expanded";
+  const [logoutError, setLogoutError] = useState("");
+  const [logoutLoading, setLogoutLoading] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+
+  const isAuthenticated = Boolean(user);
+  const profileName = getProfileName(user);
+  const profileInitials = getInitials(profileName);
 
   const groupedItems = useMemo(() => {
     return {
@@ -129,11 +205,28 @@ export function AppSidebar({ collapsed = false }: AppSidebarProps) {
     };
   }, []);
 
+  const handleLogout = async () => {
+    setLogoutError("");
+    setLogoutLoading(true);
+
+    const { error } = await signOut();
+    setLogoutLoading(false);
+
+    if (error) {
+      setLogoutError(error.message ?? "Unable to logout right now.");
+      return;
+    }
+
+    setProfileOpen(false);
+    onNavigate?.();
+    navigate("/login", { replace: true });
+  };
+
   return (
-    <aside className={cn(sidebarSlots.root, sidebarModeClasses[mode])}>
+    <aside className={cn(sidebarSlots.root, sidebarModeClasses[mode], className)}>
       <div className={sidebarSlots.content}>
         <div className="flex h-16 items-center px-3">
-          <NavLink className="inline-flex items-center gap-2" end to="/">
+          <NavLink className="inline-flex items-center gap-2" end onClick={onNavigate} to="/">
             <img
               alt="kodebin"
               className="h-full w-full object-cover mt-4"
@@ -156,6 +249,7 @@ export function AppSidebar({ collapsed = false }: AppSidebarProps) {
               }
               end={item.path === "/"}
               key={item.id}
+              onClick={onNavigate}
               to={item.path}
               target={item.path.startsWith("http") ? "_blank" : undefined}
             >
@@ -192,6 +286,7 @@ export function AppSidebar({ collapsed = false }: AppSidebarProps) {
               }
               end={item.path === "/"}
               key={item.id}
+              onClick={onNavigate}
               to={item.path}
               target={item.path.startsWith("http") ? "_blank" : undefined}
             >
@@ -210,30 +305,85 @@ export function AppSidebar({ collapsed = false }: AppSidebarProps) {
         <div className="my-4 h-px bg-border-subtle" />
 
         <div className="space-y-1 pb-3">
-          {groupedItems.bottom.map((item) => (
-            <NavLink
-              className={({ isActive }) =>
-                cn(
+          {!isAuthenticated
+            ? groupedItems.bottom.map((item) => (
+                <NavLink
+                  className={({ isActive }) =>
+                    cn(
+                      sidebarSlots.item,
+                      isActive ? "text-white" : "",
+                      collapsed ? "justify-center px-2" : "",
+                    )
+                  }
+                  end={item.path === "/"}
+                  key={item.id}
+                  onClick={onNavigate}
+                  to={item.path}
+                  target={item.path.startsWith("http") ? "_blank" : undefined}
+                >
+                  {({ isActive }) => (
+                    <>
+                      <MenuItemIcon icon={item.icon} isActive={isActive} />
+                      {!collapsed ? (
+                        <span className="font-semibold">{item.label}</span>
+                      ) : null}
+                    </>
+                  )}
+                </NavLink>
+              ))
+            : null}
+
+          {isAuthenticated ? (
+            <div className="space-y-2">
+              <button
+                className={cn(
                   sidebarSlots.item,
-                  isActive ? "text-white" : "",
+                  "w-full text-left",
+                  profileOpen ? "text-white" : "",
                   collapsed ? "justify-center px-2" : "",
-                )
-              }
-              end={item.path === "/"}
-              key={item.id}
-              to={item.path}
-              target={item.path.startsWith("http") ? "_blank" : undefined}
-            >
-              {({ isActive }) => (
-                <>
-                  <MenuItemIcon icon={item.icon} isActive={isActive} />
-                  {!collapsed ? (
-                    <span className="font-semibold">{item.label}</span>
+                )}
+                onClick={() => setProfileOpen((open) => !open)}
+                type="button"
+              >
+                <Avatar
+                  className="h-7 w-7 bg-primary-500/30 text-white"
+                  fallback={profileInitials || "KB"}
+                  src={user?.user_metadata?.avatar_url || undefined}
+                />
+                {!collapsed ? (
+                  <span className="font-semibold">{profileName}</span>
+                ) : null}
+              </button>
+
+              {profileOpen ? (
+                <div className="space-y-2 rounded-lg border border-border-subtle bg-white/5 p-2">
+                  <NavLink
+                    className="inline-flex w-full items-center justify-center rounded-md border border-border-default bg-white/5 px-3 py-2 text-sm font-semibold text-text-primary transition hover:bg-white/10"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      onNavigate?.();
+                    }}
+                    to="/profile"
+                  >
+                    View Profile
+                  </NavLink>
+
+                  <button
+                    className="inline-flex w-full items-center justify-center rounded-md border border-border-default bg-danger/20 px-3 py-2 text-sm font-semibold text-danger transition hover:bg-danger/30 disabled:cursor-not-allowed disabled:opacity-60"
+                    disabled={logoutLoading}
+                    onClick={handleLogout}
+                    type="button"
+                  >
+                    {logoutLoading ? "Logging out..." : "Logout"}
+                  </button>
+
+                  {logoutError ? (
+                    <p className="px-1 text-xs text-danger">{logoutError}</p>
                   ) : null}
-                </>
-              )}
-            </NavLink>
-          ))}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </div>
     </aside>

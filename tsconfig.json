@@ -21,7 +21,12 @@
       "@integrations/*": ["integrations/*"],
       "@state/*": ["state/*"],
       "@design-system/*": ["design-system/*"],
-      "@styles/*": ["styles/*"]
+      "@styles/*": ["styles/*"],
+      "@hooks/*": ["hooks/*"],
+      "@providers/*": ["providers/*"],
+      "@components/*": ["components/*"],
+      "@pages/*": ["pages/*"],
+      "@lib/*": ["lib/*"]
     }
   },
   "include": ["src"]
