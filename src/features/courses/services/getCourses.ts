@@ -79,5 +79,5 @@ export async function getCourses(): Promise<Course[]> {
     throw new Error(error.message || "Failed to load courses");
   }
 
-  return (data as RawCourseRow[] | null)?.map(normalizeCourse) ?? [];
+  return (data as unknown as RawCourseRow[] | null)?.map(normalizeCourse) ?? [];
 }
