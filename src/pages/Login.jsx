@@ -11,7 +11,7 @@ export function LoginPage() {
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const redirectTo = location.state?.from?.pathname || "/courses";
+  const redirectTo = location.state?.from?.pathname || "/";
 
   useEffect(() => {
     if (!session) {

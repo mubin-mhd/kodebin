@@ -17,7 +17,7 @@ export function SignUpPage() {
       return;
     }
 
-    navigate("/courses", { replace: true });
+    navigate("/", { replace: true });
   }, [navigate, session]);
 
   const handleSubmit = async (event) => {
@@ -40,7 +40,7 @@ export function SignUpPage() {
     const hasSession = Boolean(data?.session);
 
     if (hasSession) {
-      navigate("/courses", { replace: true });
+      navigate("/", { replace: true });
       return;
     }
 

@@ -41,7 +41,7 @@ export function HomePage() {
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Button
-                onClick={() => navigate("/courses")}
+                onClick={() => navigate("/signup")}
                 size="lg"
                 type="button"
                 variant="primary"
@@ -50,7 +50,7 @@ export function HomePage() {
               </Button>
               <Button
                 className="!bg-warning-500 !text-neutral-950 hover:!bg-warning-700"
-                onClick={() => navigate("/courses")}
+                onClick={() => navigate("/signup")}
                 size="lg"
                 type="button"
                 variant="secondary"
@@ -77,7 +77,7 @@ export function HomePage() {
             </p>
             <Button
               className="mt-6"
-              onClick={() => navigate("/courses")}
+              onClick={() => navigate("/signup")}
               size="md"
               type="button"
               variant="primary"

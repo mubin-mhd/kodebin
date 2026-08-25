@@ -9,7 +9,6 @@ import { cn } from "@design-system/utils";
 import { Avatar } from "@shared/ui/atoms/avatar";
 import {
   HomeIcon,
-  CoursesIcon,
   CommunityIcon,
   YoutubeIcon,
   LoginIcon,
@@ -19,8 +18,6 @@ import { useAuth } from "@hooks/useAuth.js";
 
 type MenuIconName =
   | "home"
-  | "playlist"
-  | "courses"
   | "community"
   | "youtube"
   | "login"
@@ -43,29 +40,11 @@ type AppSidebarProps = {
 
 type AuthUser = {
   email?: string | null;
-  user_metadata?: {
-    avatar_url?: string;
-    full_name?: string;
-    name?: string;
-  };
+  name?: string | null;
 };
 
 const SIDEBAR_ITEMS: SidebarItem[] = [
   { id: "pro", icon: "home", label: "Home", path: "/", section: "top" },
-  {
-    id: "playlist",
-    icon: "playlist",
-    label: "Playlists",
-    path: "/playlist",
-    section: "top",
-  },
-  {
-    id: "courses",
-    icon: "courses",
-    label: "All Courses",
-    path: "/courses",
-    section: "top",
-  },
   {
     id: "community",
     icon: "community",
@@ -103,10 +82,6 @@ function MenuIcon({ icon }: { icon: MenuIconName }) {
   switch (icon) {
     case "home":
       return <HomeIcon className={iconClass} />;
-    case "playlist":
-      return <YoutubeIcon className={iconClass} />;
-    case "courses":
-      return <CoursesIcon className={iconClass} />;
     case "community":
       return <CommunityIcon className={iconClass} />;
     case "youtube":
@@ -146,12 +121,7 @@ function getProfileName(user: AuthUser | null): string {
     return "Kodebin User";
   }
 
-  const fullName = user.user_metadata?.full_name?.trim();
-  if (fullName) {
-    return fullName;
-  }
-
-  const name = user.user_metadata?.name?.trim();
+  const name = user.name?.trim();
   if (name) {
     return name;
   }
@@ -348,7 +318,6 @@ export function AppSidebar({
                 <Avatar
                   className="h-7 w-7 bg-primary-500/30 text-white"
                   fallback={profileInitials || "KB"}
-                  src={user?.user_metadata?.avatar_url || undefined}
                 />
                 {!collapsed ? (
                   <span className="font-semibold">{profileName}</span>
