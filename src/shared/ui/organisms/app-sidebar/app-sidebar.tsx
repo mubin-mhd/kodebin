@@ -16,12 +16,7 @@ import {
 } from "@shared/ui/icons";
 import { useAuth } from "@hooks/useAuth.js";
 
-type MenuIconName =
-  | "home"
-  | "community"
-  | "youtube"
-  | "login"
-  | "signup";
+type MenuIconName = "home" | "community" | "youtube" | "login" | "signup";
 
 type SidebarItem = {
   badge?: string;
@@ -193,14 +188,21 @@ export function AppSidebar({
   };
 
   return (
-    <aside className={cn(sidebarSlots.root, sidebarModeClasses[mode], className)}>
+    <aside
+      className={cn(sidebarSlots.root, sidebarModeClasses[mode], className)}
+    >
       <div className={sidebarSlots.content}>
         <div className="flex h-16 items-center px-3">
-          <NavLink className="inline-flex items-center gap-2" end onClick={onNavigate} to="/">
+          <NavLink
+            className="inline-flex items-center gap-2"
+            end
+            onClick={onNavigate}
+            to="/"
+          >
             <img
               alt="kodebin"
               className="h-full w-full object-cover mt-4"
-              src="./images/kodebin.png"
+              src="./images/kodebin.webp"
             />
           </NavLink>
         </div>
