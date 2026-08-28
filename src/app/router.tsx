@@ -18,6 +18,7 @@ export function AppRouter() {
           element={
             <InfoPage
               description="Join the community space to share wins, ask questions, and level up with other developers."
+              noindex
               title="Community"
             />
           }

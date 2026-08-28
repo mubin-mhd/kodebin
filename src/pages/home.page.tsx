@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@shared/ui/atoms/button";
 import { DashboardLayout } from "@shared/ui/templates/dashboard-layout";
+import { useDocumentMeta } from "@shared/hooks";
 import {
   AccessibilityIcon,
   ArrowRightIcon,
@@ -62,10 +63,10 @@ const FEATURE_CARDS = [
 ];
 
 const SCORE_METRICS = [
-  { label: "Performance", value: 98, color: "#22c55e" },
-  { label: "Accessibility", value: 96, color: "#3b82f6" },
+  { label: "Performance", value: 84, color: "#22c55e" },
+  { label: "Accessibility", value: 100, color: "#3b82f6" },
   { label: "SEO", value: 100, color: "#a855f7" },
-  { label: "Best Practices", value: 94, color: "#f59e0b" },
+  { label: "Best Practices", value: 100, color: "#f59e0b" },
 ];
 
 const TECH_STACK_TOOLS = [
@@ -82,6 +83,12 @@ const TECH_STACK_TOOLS = [
 export function HomePage() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const navigate = useNavigate();
+
+  useDocumentMeta({
+    title: "Kodebin — Website Speed & Performance Toolkit",
+    description:
+      "Test your website speed, browse performance tools, and learn proven techniques to make your site faster with Kodebin — all in one place.",
+  });
 
   return (
     <DashboardLayout
@@ -178,7 +185,7 @@ export function HomePage() {
                 </div>
                 <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-4 border-success-500/30">
                   <span className="text-xl font-extrabold text-success-500">
-                    98
+                    96
                   </span>
                 </div>
               </div>

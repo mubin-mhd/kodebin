@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Avatar } from "@shared/ui/atoms/avatar";
 import { DashboardLayout } from "@shared/ui/templates/dashboard-layout";
 import { useAuth } from "@hooks/useAuth";
+import { useDocumentMeta } from "@shared/hooks";
 
 function getDisplayName(user) {
   if (user?.name && user.name.trim()) {
@@ -45,6 +46,8 @@ function formatJoinDate(createdAt) {
 
 export function ProfilePage() {
   const { user } = useAuth();
+
+  useDocumentMeta({ title: "Profile | Kodebin", noindex: true });
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 

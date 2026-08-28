@@ -1,10 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@hooks/useAuth";
+import { useDocumentMeta } from "@shared/hooks";
 
 export function SignUpPage() {
   const { loading, session, signUp } = useAuth();
   const navigate = useNavigate();
+
+  useDocumentMeta({
+    title: "Sign Up | Kodebin",
+    description:
+      "Create a free Kodebin account to start testing and optimizing your website.",
+    noindex: true,
+  });
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

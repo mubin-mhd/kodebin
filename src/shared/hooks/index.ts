@@ -1,2 +1,1 @@
-// Cross-feature reusable hooks.
-export {};
+export { useDocumentMeta } from "./use-document-meta";

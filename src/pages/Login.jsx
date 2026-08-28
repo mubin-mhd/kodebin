@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@hooks/useAuth";
+import { useDocumentMeta } from "@shared/hooks";
 
 export function LoginPage() {
   const { loading, signIn, session } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+
+  useDocumentMeta({
+    title: "Log In | Kodebin",
+    description: "Log in to your Kodebin account to access your dashboard.",
+    noindex: true,
+  });
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
