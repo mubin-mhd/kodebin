@@ -34,6 +34,24 @@ export default defineConfig(({ mode }) => {
           target: apiProxyTarget,
           changeOrigin: true,
         },
+        "/api/v1/deep-dives": {
+          target: apiProxyTarget,
+          changeOrigin: true,
+        },
+        // Only the episode API subpath — not the SPA's /deep-dive/:slug routes.
+        "/deep-dive/episodes": {
+          target: apiProxyTarget,
+          changeOrigin: true,
+        },
+        // Admin write/read APIs — distinct from SPA /deep-dive/:slug routes.
+        "/deep-dive/series": {
+          target: apiProxyTarget,
+          changeOrigin: true,
+        },
+        "/deep-dive/sections": {
+          target: apiProxyTarget,
+          changeOrigin: true,
+        },
       },
     },
   };

@@ -13,10 +13,19 @@ import {
   YoutubeIcon,
   LoginIcon,
   SignupIcon,
+  BookIcon,
+  ShieldIcon,
 } from "@shared/ui/icons";
 import { useAuth } from "@hooks/useAuth.js";
 
-type MenuIconName = "home" | "community" | "youtube" | "login" | "signup";
+type MenuIconName =
+  | "home"
+  | "community"
+  | "youtube"
+  | "login"
+  | "signup"
+  | "deepdive"
+  | "admin";
 
 type SidebarItem = {
   badge?: string;
@@ -24,7 +33,7 @@ type SidebarItem = {
   id: string;
   label: string;
   path: string;
-  section: "top" | "middle" | "bottom";
+  section: "top" | "middle" | "bottom" | "admin";
 };
 
 type AppSidebarProps = {
@@ -41,12 +50,26 @@ type AuthUser = {
 const SIDEBAR_ITEMS: SidebarItem[] = [
   { id: "pro", icon: "home", label: "Home", path: "/", section: "top" },
   {
+    id: "deep-dive",
+    icon: "deepdive",
+    label: "Deep Dive",
+    path: "/deep-dive",
+    section: "top",
+  },
+  {
     id: "community",
     icon: "community",
     label: "Community",
     path: "/community",
     section: "top",
     badge: "NEW",
+  },
+  {
+    id: "admin",
+    icon: "admin",
+    label: "Admin",
+    path: "/deep-dive/admin",
+    section: "admin",
   },
   {
     id: "youtube",
@@ -85,6 +108,10 @@ function MenuIcon({ icon }: { icon: MenuIconName }) {
       return <LoginIcon className={iconClass} />;
     case "signup":
       return <SignupIcon className={iconClass} />;
+    case "deepdive":
+      return <BookIcon className={iconClass} />;
+    case "admin":
+      return <ShieldIcon className={iconClass} />;
     default:
       return null;
   }
@@ -166,6 +193,7 @@ export function AppSidebar({
     return {
       top: SIDEBAR_ITEMS.filter((item) => item.section === "top"),
       middle: SIDEBAR_ITEMS.filter((item) => item.section === "middle"),
+      admin: SIDEBAR_ITEMS.filter((item) => item.section === "admin"),
       bottom: SIDEBAR_ITEMS.filter((item) => item.section === "bottom"),
     };
   }, []);
@@ -273,6 +301,38 @@ export function AppSidebar({
             </NavLink>
           ))}
         </nav>
+
+        {isAuthenticated ? (
+          <>
+            <div className="my-4 h-px bg-border-subtle" />
+
+            <nav className="space-y-1">
+              {groupedItems.admin.map((item) => (
+                <NavLink
+                  className={({ isActive }) =>
+                    cn(
+                      sidebarSlots.item,
+                      isActive ? "text-white" : "",
+                      collapsed ? "justify-center px-2" : "",
+                    )
+                  }
+                  key={item.id}
+                  onClick={onNavigate}
+                  to={item.path}
+                >
+                  {({ isActive }) => (
+                    <>
+                      <MenuItemIcon icon={item.icon} isActive={isActive} />
+                      {!collapsed ? (
+                        <span className="font-semibold">{item.label}</span>
+                      ) : null}
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+          </>
+        ) : null}
 
         <div className="my-4 h-px bg-border-subtle" />
 
