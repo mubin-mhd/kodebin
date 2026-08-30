@@ -23,7 +23,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         inputStateClasses.hover,
         hasError ? inputStateClasses.error : inputStateClasses.focus,
         inputStateClasses.disabled,
-        inputSizeClasses[size],
+        inputSizeClasses[size as InputSize],
         className,
       )}
       {...props}

@@ -34,12 +34,22 @@ export const designSystemTailwindPreset: Partial<Config> = {
                     "primary-active": "var(--color-action-primary-active)"
                 }
             },
-            fontFamily: typography.fontFamily,
-            fontSize: typography.fontSize,
+            fontFamily: {
+                sans: [...typography.fontFamily.sans],
+                mono: [...typography.fontFamily.mono]
+            },
+            fontSize: Object.fromEntries(
+                Object.entries(typography.fontSize).map(([key, [size, options]]) => [
+                    key,
+                    [size, { ...options }]
+                ])
+            ),
             spacing,
             borderRadius: radius,
             boxShadow: shadows,
-            zIndex,
+            zIndex: Object.fromEntries(
+                Object.entries(zIndex).map(([key, value]) => [key, String(value)])
+            ),
             ringColor: {
                 focus: "var(--color-focus-ring)"
             }

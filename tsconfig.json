@@ -10,18 +10,21 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "ignoreDeprecations": "6.0",
     "jsx": "react-jsx",
     "strict": true,
-    "baseUrl": "./src",
     "paths": {
-      "@app/*": ["app/*"],
-      "@features/*": ["features/*"],
-      "@shared/*": ["shared/*"],
-      "@integrations/*": ["integrations/*"],
-      "@state/*": ["state/*"],
-      "@design-system/*": ["design-system/*"],
-      "@styles/*": ["styles/*"]
+      "@app/*": ["./src/app/*"],
+      "@features/*": ["./src/features/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@integrations/*": ["./src/integrations/*"],
+      "@state/*": ["./src/state/*"],
+      "@design-system/*": ["./src/design-system/*"],
+      "@styles/*": ["./src/styles/*"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@providers/*": ["./src/providers/*"],
+      "@components/*": ["./src/components/*"],
+      "@pages/*": ["./src/pages/*"],
+      "@lib/*": ["./src/lib/*"]
     }
   },
   "include": ["src"]

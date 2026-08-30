@@ -1,14 +1,26 @@
 import { useState } from "react";
 import { Button } from "@shared/ui/atoms/button";
 import { DashboardLayout } from "@shared/ui/templates/dashboard-layout";
+import { useDocumentMeta } from "@shared/hooks";
 
 type InfoPageProps = {
   description: string;
   title: string;
+  noindex?: boolean;
 };
 
-export function InfoPage({ description, title }: InfoPageProps) {
+export function InfoPage({
+  description,
+  title,
+  noindex = false,
+}: InfoPageProps) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+  useDocumentMeta({
+    title: `${title} | Kodebin`,
+    description,
+    noindex,
+  });
 
   return (
     <DashboardLayout

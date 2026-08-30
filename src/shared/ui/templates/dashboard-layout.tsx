@@ -1,33 +1,69 @@
-import { type ReactNode } from "react";
-import { dashboardLayoutSlots } from "@design-system/components/organisms/DashboardLayout/contract";
+import { type ReactNode, useState } from "react";
+import { useAuth } from "@hooks/useAuth.js";
 import { AppSidebar } from "../organisms/app-sidebar/app-sidebar";
 import { TopNavbar } from "../organisms/top-navbar/top-navbar";
+import { PublicNavbar } from "../organisms/public-navbar/public-navbar";
+import { AppLayout } from "./app-layout";
+import { Container } from "./container";
 
 type DashboardLayoutProps = {
   children: ReactNode;
   onToggleSidebar: () => void;
   sidebarCollapsed: boolean;
+  isSoon?: boolean;
 };
 
 export function DashboardLayout({
   children,
   onToggleSidebar,
   sidebarCollapsed,
+  isSoon = true,
 }: DashboardLayoutProps) {
-  return (
-    <div className="min-h-screen bg-transparent text-text-primary">
-      <div className="lg:hidden">
-        <TopNavbar onToggleSidebar={onToggleSidebar} />
-      </div>
+  const { user } = useAuth() as { user: unknown };
+  const isAuthenticated = Boolean(user);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
-      <div className={dashboardLayoutSlots.root}>
-        <div className="hidden lg:block">
-          <AppSidebar collapsed={sidebarCollapsed} />
-        </div>
-        <main className={dashboardLayoutSlots.main}>
-          <section className={dashboardLayoutSlots.content}>{children}</section>
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-transparent text-text-primary">
+        <PublicNavbar />
+        {isSoon && (
+          <div className="px-3 py-3 text-base md:text-lg w-full text-white bg-warning-500 h-14 md:h-20 flex items-center justify-center">
+            More features are coming soon. <strong>Stay tuned.</strong>
+          </div>
+        )}
+        <main className="min-w-0">
+          <Container>{children}</Container>
         </main>
       </div>
-    </div>
+    );
+  }
+
+  return (
+    <AppLayout
+      mobileSidebarOpen={mobileSidebarOpen}
+      onMobileSidebarClose={() => setMobileSidebarOpen(false)}
+      sidebar={
+        <AppSidebar
+          collapsed={sidebarCollapsed}
+          onNavigate={() => setMobileSidebarOpen(false)}
+        />
+      }
+      sidebarCollapsed={sidebarCollapsed}
+      topbar={
+        <TopNavbar
+          onToggleMobileSidebar={() => setMobileSidebarOpen((open) => !open)}
+          onToggleSidebar={onToggleSidebar}
+          sidebarCollapsed={sidebarCollapsed}
+        />
+      }
+    >
+      {isSoon && (
+        <div className="px-3 py-3 text-base md:text-lg w-full text-white bg-warning-500 h-14 md:h-20">
+          More features are coming soon. <strong>Stay tuned.</strong>
+        </div>
+      )}
+      <Container>{children}</Container>
+    </AppLayout>
   );
 }
