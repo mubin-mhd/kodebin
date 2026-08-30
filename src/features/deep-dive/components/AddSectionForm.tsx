@@ -19,7 +19,7 @@ type AddSectionFormProps = {
 
 const TYPES: { value: DeepDiveSectionType; label: string }[] = [
   { value: "WATCH", label: "Watch" },
-  { value: "CONTENT", label: "Content" },
+  { value: "CONTENT", label: "Complete Material" },
   { value: "KEY_LESSONS", label: "Key Lessons" },
 ];
 

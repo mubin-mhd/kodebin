@@ -15,7 +15,6 @@ const queryClient = new QueryClient({
 });
 
 export function AppProviders(): JSX.Element {
-  console.log("test lazy git");
   return (
     <BrowserRouter>
       <QueryClientProvider client={queryClient}>

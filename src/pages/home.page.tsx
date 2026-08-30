@@ -290,8 +290,8 @@ export function HomePage() {
                 key={tool.label}
                 title={tool.label}
               >
-                <div className="inline-flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-text-secondary md:h-16 md:w-16">
-                  <tool.Icon className="h-6 w-6" />
+                <div className="inline-flex h-14 w-14 items-center justify-center rounded-xl border-2 border-white/50 bg-white/[0.04] text-text-secondary md:h-16 md:w-16">
+                  <tool.Icon className="h-6 w-6 text-warning-500" />
                 </div>
                 <span className="text-xs text-text-tertiary">{tool.label}</span>
               </div>

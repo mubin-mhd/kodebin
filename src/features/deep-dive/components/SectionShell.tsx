@@ -19,7 +19,7 @@ export function SectionShell({
   return (
     <section
       className={cn(
-        "scroll-mt-24 rounded-xl border border-border-default bg-bg-surface p-5 sm:p-6 md:p-8",
+        "scroll-mt-24 rounded-xl bg-bg-surface p-5 sm:p-6 md:p-8",
         className,
       )}
     >

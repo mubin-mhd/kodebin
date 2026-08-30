@@ -15,7 +15,7 @@ export function NextEpisodeNav({
 }: NextEpisodeNavProps) {
   if (!nextEpisode) {
     return (
-      <section className="rounded-xl border border-border-default bg-bg-surface p-6 text-center sm:p-8">
+      <section className="rounded-xl bg-bg-surface p-6 text-center sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-wide text-success-500">
           Series complete
         </p>
@@ -35,7 +35,7 @@ export function NextEpisodeNav({
   }
 
   return (
-    <section className="rounded-xl border border-border-default bg-bg-surface p-6 sm:p-8">
+    <section className="rounded-xl bg-bg-surface p-6 sm:p-8">
       <p className="text-sm text-text-secondary">
         You&apos;ve understood “{currentTitle}”.
       </p>

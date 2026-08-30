@@ -1,6 +1,8 @@
 import { type ReactNode, useState } from "react";
+import { useAuth } from "@hooks/useAuth.js";
 import { AppSidebar } from "../organisms/app-sidebar/app-sidebar";
 import { TopNavbar } from "../organisms/top-navbar/top-navbar";
+import { PublicNavbar } from "../organisms/public-navbar/public-navbar";
 import { AppLayout } from "./app-layout";
 import { Container } from "./container";
 
@@ -8,14 +10,34 @@ type DashboardLayoutProps = {
   children: ReactNode;
   onToggleSidebar: () => void;
   sidebarCollapsed: boolean;
+  isSoon?: boolean;
 };
 
 export function DashboardLayout({
   children,
   onToggleSidebar,
   sidebarCollapsed,
+  isSoon = true,
 }: DashboardLayoutProps) {
+  const { user } = useAuth() as { user: unknown };
+  const isAuthenticated = Boolean(user);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-transparent text-text-primary">
+        <PublicNavbar />
+        {isSoon && (
+          <div className="px-3 py-3 text-base md:text-lg w-full text-white bg-warning-500 h-14 md:h-20 flex items-center justify-center">
+            More features are coming soon. <strong>Stay tuned.</strong>
+          </div>
+        )}
+        <main className="min-w-0">
+          <Container>{children}</Container>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <AppLayout
@@ -36,6 +58,11 @@ export function DashboardLayout({
         />
       }
     >
+      {isSoon && (
+        <div className="px-3 py-3 text-base md:text-lg w-full text-white bg-warning-500 h-14 md:h-20">
+          More features are coming soon. <strong>Stay tuned.</strong>
+        </div>
+      )}
       <Container>{children}</Container>
     </AppLayout>
   );

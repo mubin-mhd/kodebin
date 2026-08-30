@@ -16,7 +16,7 @@ import { useDeepDive } from "@features/deep-dive/useDeepDive";
 
 const TAB_ORDER: { type: DeepDiveSectionType; label: string }[] = [
   { type: "WATCH", label: "Watch" },
-  { type: "CONTENT", label: "Content" },
+  { type: "CONTENT", label: "Complete Material" },
   { type: "KEY_LESSONS", label: "Key Lessons" },
 ];
 
