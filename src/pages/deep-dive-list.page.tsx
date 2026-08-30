@@ -51,9 +51,17 @@ function SeriesCard({ item }: { item: DeepDiveListItem }) {
         to={`/deep-dive/${item.slug}`}
         className="group flex items-center gap-5 rounded-2xl border border-border-subtle bg-bg-surface p-5 transition-colors hover:border-action-primary/40 hover:bg-bg-muted"
       >
-        <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-action-primary to-action-primary-hover text-white">
-          <BookIcon className="h-7 w-7" />
-        </div>
+        {item.imageUrl ? (
+          <img
+            src={item.imageUrl}
+            alt=""
+            className="h-24 w-24 shrink-0 rounded-2xl object-cover"
+          />
+        ) : (
+          <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-action-primary to-action-primary-hover text-white">
+            <BookIcon className="h-7 w-7" />
+          </div>
+        )}
 
         <div className="min-w-0 flex-1">
           <h2 className="mt-2 text-lg font-semibold text-text-primary transition-colors group-hover:text-white">
@@ -64,7 +72,13 @@ function SeriesCard({ item }: { item: DeepDiveListItem }) {
               {item.description}
             </p>
           ) : null}
-          <BookIcon className="mt-3 h-6 w-6 text-text-secondary" />
+          <div className="mt-3 flex items-center gap-1.5 text-text-secondary">
+            <BookIcon className="h-4 w-4" />
+            <span className="text-sm">
+              {item.episodesCount}{" "}
+              {item.episodesCount === 1 ? "episode" : "episodes"}
+            </span>
+          </div>
         </div>
 
         <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-subtle text-text-tertiary transition group-hover:border-action-primary/40 group-hover:text-text-primary">
