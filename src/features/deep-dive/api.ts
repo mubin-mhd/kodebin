@@ -43,6 +43,7 @@ export interface DeepDiveSeries {
     slug: string;
     title: string;
     description: string | null;
+    imageUrl: string | null;
 }
 
 export interface DeepDiveEpisodeSummary {
@@ -147,6 +148,9 @@ export interface DeepDiveListItem {
     slug: string;
     title: string;
     description: string | null;
+    imageUrl: string | null;
+    /** Number of published episodes in this series. */
+    episodesCount: number;
 }
 
 interface DeepDivesResponse {
@@ -167,6 +171,9 @@ export interface AdminSeriesListItem {
     slug: string;
     title: string;
     description: string | null;
+    imageUrl: string | null;
+    /** Number of episodes (any status) in this series. */
+    episodesCount: number;
 }
 
 interface AdminSeriesListResponse {
@@ -178,6 +185,47 @@ interface AdminSeriesListResponse {
 export async function fetchAdminSeriesList(): Promise<AdminSeriesListItem[]> {
     const data: AdminSeriesListResponse = await apiClient.get(`/deep-dive/series`);
     return data.series;
+}
+
+export interface CreateSeriesInput {
+    slug: string;
+    title: string;
+    description?: string | null;
+    imageUrl?: string | null;
+}
+
+interface SeriesRecordResponse {
+    status: string;
+    message: string;
+    series: { id: string; slug: string; title: string; description: string | null; imageUrl: string | null };
+}
+
+export async function createSeries(
+    input: CreateSeriesInput,
+): Promise<SeriesRecordResponse["series"]> {
+    const data: SeriesRecordResponse = await apiClient.post(`/deep-dive/series`, input);
+    return data.series;
+}
+
+export interface UpdateSeriesInput {
+    title?: string;
+    description?: string | null;
+    imageUrl?: string | null;
+}
+
+export async function updateSeries(
+    slug: string,
+    input: UpdateSeriesInput,
+): Promise<SeriesRecordResponse["series"]> {
+    const data: SeriesRecordResponse = await apiClient.put(
+        `/deep-dive/series/${encodeURIComponent(slug)}`,
+        input,
+    );
+    return data.series;
+}
+
+export async function deleteSeries(slug: string): Promise<void> {
+    await apiClient.delete(`/deep-dive/series/${encodeURIComponent(slug)}`);
 }
 
 export interface AdminEpisodeListItem {
@@ -204,6 +252,55 @@ export async function fetchAdminSeries(slug: string): Promise<AdminSeriesDetail>
     return data.series;
 }
 
+export interface CreateEpisodeInput {
+    slug: string;
+    title: string;
+    episodeNumber: number;
+    description?: string | null;
+    videoUrl?: string | null;
+    status?: string;
+}
+
+interface AdminEpisodeRecordResponse {
+    status: string;
+    message: string;
+    episode: AdminEpisodeListItem;
+}
+
+export async function createEpisode(
+    seriesSlug: string,
+    input: CreateEpisodeInput,
+): Promise<AdminEpisodeListItem> {
+    const data: AdminEpisodeRecordResponse = await apiClient.post(
+        `/deep-dive/series/${encodeURIComponent(seriesSlug)}/episodes`,
+        input,
+    );
+    return data.episode;
+}
+
+export interface UpdateEpisodeInput {
+    title?: string;
+    episodeNumber?: number;
+    description?: string | null;
+    videoUrl?: string | null;
+    status?: string;
+}
+
+export async function updateEpisode(
+    episodeSlug: string,
+    input: UpdateEpisodeInput,
+): Promise<AdminEpisodeListItem> {
+    const data: AdminEpisodeRecordResponse = await apiClient.put(
+        `/deep-dive/episodes/${encodeURIComponent(episodeSlug)}`,
+        input,
+    );
+    return data.episode;
+}
+
+export async function deleteEpisode(episodeSlug: string): Promise<void> {
+    await apiClient.delete(`/deep-dive/episodes/${encodeURIComponent(episodeSlug)}`);
+}
+
 export interface CreateSectionInput {
     type: DeepDiveSectionType;
     title?: string | null;
@@ -212,7 +309,6 @@ export interface CreateSectionInput {
     blocksJson?: BlockNoteBlock[] | null;
 }
 
-/** POST /deep-dive/episodes/:slug/sections — create a section (admin). */
 export async function createSection(
     episodeSlug: string,
     input: CreateSectionInput,
@@ -224,7 +320,6 @@ export async function createSection(
     return data.section;
 }
 
-/** DELETE /deep-dive/sections/:id — remove a section (admin). */
 export async function deleteSection(sectionId: string): Promise<void> {
     await apiClient.delete(`/deep-dive/sections/${encodeURIComponent(sectionId)}`);
 }
