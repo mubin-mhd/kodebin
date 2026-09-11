@@ -30,7 +30,7 @@ const SOCIAL_LINKS: SocialLink[] = [
   {
     id: "tiktok",
     label: "TikTok",
-    path: "https://www.tiktok.com/@kodebin1455",
+    path: "https://www.tiktok.com/@kodebin",
     icon: TiktokIcon,
   },
   {

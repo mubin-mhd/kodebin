@@ -1,23 +1,16 @@
-export interface VideoEmbed {
-    platform: "youtube" | "tiktok";
-    watchUrl: string;
-}
 
+export function extractTikTokVideoId(url: string): string | null {
+    try {
+        const parsed = new URL(url);
+        const host = parsed.hostname.replace(/^www\./, "");
 
-/** Builds a safe embeddable URL for a supported video platform. */
-export function buildVideoEmbed(
-    platform: "youtube" | "tiktok",
-    videoUrl: string,
-): VideoEmbed {
-    if (platform === "youtube") {
-        return {
-            platform,
-            watchUrl: videoUrl,
-        };
+        if (!host.endsWith("tiktok.com")) {
+            return null;
+        }
+
+        const match = parsed.pathname.match(/\/video\/(\d+)/);
+        return match?.[1] ?? null;
+    } catch {
+        return null;
     }
-
-    return {
-        platform,
-        watchUrl: videoUrl,
-    };
 }

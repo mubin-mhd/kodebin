@@ -58,7 +58,7 @@ const FEATURE_CARDS = [
     iconWrapClass: "bg-danger-500/10 text-danger-500",
     linkClass: "text-danger-500 hover:text-danger-700",
     linkLabel: "Watch Now",
-    href: "/youtube",
+    href: "https://www.youtube.com/@kodebin1455",
   },
 ];
 
