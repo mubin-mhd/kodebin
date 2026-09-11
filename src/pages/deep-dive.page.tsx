@@ -99,6 +99,7 @@ export function DeepDivePage() {
 
   return (
     <DashboardLayout
+      containerClassName="bg-bg-surface"
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
     >

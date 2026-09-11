@@ -10,6 +10,7 @@ type DashboardLayoutProps = {
   children: ReactNode;
   onToggleSidebar: () => void;
   sidebarCollapsed: boolean;
+  containerClassName?: string;
   isSoon?: boolean;
 };
 
@@ -17,6 +18,7 @@ export function DashboardLayout({
   children,
   onToggleSidebar,
   sidebarCollapsed,
+  containerClassName,
   isSoon = true,
 }: DashboardLayoutProps) {
   const { user } = useAuth() as { user: unknown };
@@ -33,7 +35,7 @@ export function DashboardLayout({
           </div>
         )}
         <main className="min-w-0">
-          <Container>{children}</Container>
+          <Container className={containerClassName}>{children}</Container>
         </main>
       </div>
     );
@@ -63,7 +65,7 @@ export function DashboardLayout({
           More features are coming soon. <strong>Stay tuned.</strong>
         </div>
       )}
-      <Container>{children}</Container>
+      <Container className={containerClassName}>{children}</Container>
     </AppLayout>
   );
 }

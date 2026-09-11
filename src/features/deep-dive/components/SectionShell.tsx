@@ -27,7 +27,7 @@ export function SectionShell({
         {eyebrow}
       </p>
       {title ? (
-        <h2 className="mt-2 text-xl font-bold text-text-primary sm:text-2xl">
+        <h2 className="mt-2 text-xl font-bold text-text-primary sm:text-2xl text-warning-500">
           {title}
         </h2>
       ) : null}
