@@ -14,6 +14,7 @@ import {
   LoginIcon,
   SignupIcon,
   BookIcon,
+  GaugeIcon,
   ShieldIcon,
 } from "@shared/ui/icons";
 import { useAuth } from "@hooks/useAuth.js";
@@ -25,6 +26,7 @@ type MenuIconName =
   | "login"
   | "signup"
   | "deepdive"
+  | "analyzer"
   | "admin";
 
 type SidebarItem = {
@@ -49,6 +51,13 @@ type AuthUser = {
 
 const SIDEBAR_ITEMS: SidebarItem[] = [
   { id: "pro", icon: "home", label: "Home", path: "/", section: "top" },
+  {
+    id: "performance-analyzer",
+    icon: "analyzer",
+    label: "Performance Analyzer",
+    path: "/performance-analyzer",
+    section: "top",
+  },
   {
     id: "deep-dive",
     icon: "deepdive",
@@ -110,6 +119,8 @@ function MenuIcon({ icon }: { icon: MenuIconName }) {
       return <SignupIcon className={iconClass} />;
     case "deepdive":
       return <BookIcon className={iconClass} />;
+    case "analyzer":
+      return <GaugeIcon className={iconClass} />;
     case "admin":
       return <ShieldIcon className={iconClass} />;
     default:

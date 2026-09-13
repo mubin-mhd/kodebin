@@ -38,6 +38,10 @@ export default defineConfig(({ mode }) => {
           target: apiProxyTarget,
           changeOrigin: true,
         },
+        "/api/v1/performance-analyzer": {
+          target: apiProxyTarget,
+          changeOrigin: true,
+        },
         // Only the episode API subpath — not the SPA's /deep-dive/:slug routes.
         "/deep-dive/episodes": {
           target: apiProxyTarget,

@@ -22,6 +22,11 @@ type SocialLink = {
 
 const NAV_ITEMS: PublicNavItem[] = [
   { id: "home", label: "Home", path: "/" },
+  {
+    id: "performance-analyzer",
+    label: "Performance Analyzer",
+    path: "/performance-analyzer",
+  },
   { id: "deep-dive", label: "Deep Dive", path: "/deep-dive" },
   { id: "community", label: "Community", path: "/community", badge: "NEW" },
 ];

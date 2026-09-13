@@ -9,6 +9,7 @@ import { NotFoundPage } from "@pages/not-found.page";
 import { ProfilePage } from "@pages/Profile.jsx";
 import { SignUpPage } from "@pages/SignUp.jsx";
 import { DeepDiveListPage } from "@pages/deep-dive-list.page";
+import { PerformanceAnalyzerPage } from "@pages/performance-analyzer.page";
 
 // BlockNote is heavy and only used here — keep it out of the main bundle.
 const DeepDivePage = lazy(() =>
@@ -44,6 +45,10 @@ export function AppRouter() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/deep-dive" element={<DeepDiveListPage />} />
+      <Route
+        path="/performance-analyzer"
+        element={<PerformanceAnalyzerPage />}
+      />
       <Route
         path="/deep-dive/:seriesSlug"
         element={

@@ -28,7 +28,7 @@ const FEATURE_CARDS = [
     iconWrapClass: "bg-success-500/10 text-success-500",
     linkClass: "text-success-500 hover:text-success-700",
     linkLabel: "Start Testing",
-    href: "/signup",
+    href: "/performance-analyzer",
   },
   {
     title: "Tech Shop",
@@ -112,7 +112,7 @@ export function HomePage() {
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Button
-                onClick={() => navigate("/signup")}
+                onClick={() => navigate("/performance-analyzer")}
                 size="lg"
                 type="button"
                 variant="primary"

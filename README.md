@@ -117,3 +117,9 @@ Install dependencies and run development mode:
 
 - npm install
 - npm run dev
+
+## Environment
+
+- `VITE_API_URL`: Backend origin. Leave empty when using the local Vite proxy.
+- `VITE_API_PROXY_TARGET`: Local proxy target, defaulting to `http://localhost:3001`.
+- `VITE_CONSULTATION_URL`: External destination for the performance analyzer consultation CTA.
