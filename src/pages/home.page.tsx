@@ -31,24 +31,14 @@ const FEATURE_CARDS = [
     href: "/performance-analyzer",
   },
   {
-    title: "Tech Shop",
+    title: "Dev Tips & Guides",
     description:
-      "Browse and download battle-tested tools, checklists, and guides built for faster sites.",
-    Icon: DownloadIcon,
-    iconWrapClass: "bg-info-500/10 text-info-500",
-    linkClass: "text-info-500 hover:text-info-700",
-    linkLabel: "Browse Tools",
-    href: "/signup",
-  },
-  {
-    title: "Tutorials & Guides",
-    description:
-      "Learn how to optimize your website with step-by-step tutorials and real case studies.",
+      "Learn how to optimize your website with step-by-step fun learning tutorials and real case studies.",
     Icon: BookIcon,
     iconWrapClass: "bg-purple-500/10 text-purple-400",
     linkClass: "text-purple-400 hover:text-purple-300",
     linkLabel: "Read Tutorials",
-    href: "/signup",
+    href: "/deep-dive",
   },
   {
     title: "YouTube Channel",
@@ -63,7 +53,7 @@ const FEATURE_CARDS = [
 ];
 
 const SCORE_METRICS = [
-  { label: "Performance", value: 84, color: "#22c55e" },
+  { label: "Performance", value: 99, color: "#22c55e" },
   { label: "Accessibility", value: 100, color: "#3b82f6" },
   { label: "SEO", value: 100, color: "#a855f7" },
   { label: "Best Practices", value: 100, color: "#f59e0b" },
@@ -118,15 +108,6 @@ export function HomePage() {
                 variant="primary"
               >
                 Check Your Website Now
-              </Button>
-              <Button
-                className="!bg-warning-500 !text-neutral-950 hover:!bg-warning-700"
-                onClick={() => navigate("/signup")}
-                size="lg"
-                type="button"
-                variant="secondary"
-              >
-                Explore Tech Shop
               </Button>
             </div>
           </div>
@@ -185,7 +166,7 @@ export function HomePage() {
                 </div>
                 <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-4 border-success-500/30">
                   <span className="text-xl font-extrabold text-success-500">
-                    96
+                    99.7
                   </span>
                 </div>
               </div>
@@ -253,7 +234,7 @@ export function HomePage() {
             </p>
             <Button
               className="mt-6"
-              onClick={() => navigate("/signup")}
+              onClick={() => navigate("/deep-dive")}
               size="md"
               type="button"
               variant="primary"
@@ -283,14 +264,14 @@ export function HomePage() {
             Every tool, tutorial, and checklist we ship is grounded in the
             metrics that shape real-world web performance.
           </p>
-          <div className="mt-8 flex flex-wrap items-start justify-center gap-3 md:gap-4">
+          <div className="mt-8 flex flex-wrap items-start justify-center w-full gap-3 md:gap-4">
             {TECH_STACK_TOOLS.map((tool) => (
               <div
                 className="tech-logo-hover flex w-20 flex-col items-center gap-2 md:w-24"
                 key={tool.label}
                 title={tool.label}
               >
-                <div className="inline-flex h-14 w-14 items-center justify-center rounded-xl border-2 border-white/50 bg-white/[0.04] text-text-secondary md:h-16 md:w-16">
+                <div className="inline-flex h-12 w-12  items-center justify-center rounded-xl border-2 border-white/50 bg-white/[0.04] text-text-secondary md:h-16 md:w-16">
                   <tool.Icon className="h-6 w-6 text-warning-500" />
                 </div>
                 <span className="text-xs text-text-tertiary">{tool.label}</span>

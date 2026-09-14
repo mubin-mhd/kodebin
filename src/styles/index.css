@@ -14,7 +14,7 @@
 
 	body {
 		margin: 0;
-		background: var(--color-bg-canvas);
+		background: var(--color-bg-canvas-default);
 		color: var(--color-text-primary);
 		font-family: "Rubik", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 	}

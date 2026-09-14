@@ -1,4 +1,5 @@
 import { type FormEvent, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@shared/ui/atoms/button";
 import { DashboardLayout } from "@shared/ui/templates/dashboard-layout";
 import { useDocumentMeta } from "@shared/hooks";
@@ -141,8 +142,7 @@ export function PerformanceAnalyzerPage() {
     ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostname)}&sz=128`
     : "";
 
-  const consultationUrl =
-    import.meta.env.VITE_CONSULTATION_URL ?? "mailto:hello@kodebin.dev";
+  const consultationUrl = `/consultation?website=${encodeURIComponent(validatedUrl)}`;
 
   return (
     <DashboardLayout
@@ -402,15 +402,13 @@ export function PerformanceAnalyzerPage() {
                   I can help you identify and fix performance bottlenecks.
                 </p>
               </div>
-              <a
+              <Link
                 className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-action-primary px-5 font-medium text-text-inverse transition-colors hover:bg-action-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-                href={consultationUrl}
-                rel="noreferrer"
-                target="_blank"
+                to={consultationUrl}
               >
                 Consult with me
                 <ArrowRightIcon className="h-4 w-4" />
-              </a>
+              </Link>
             </section>
           </div>
         ) : null}

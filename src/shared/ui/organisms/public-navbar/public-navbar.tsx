@@ -28,7 +28,12 @@ const NAV_ITEMS: PublicNavItem[] = [
     path: "/performance-analyzer",
   },
   { id: "deep-dive", label: "Deep Dive", path: "/deep-dive" },
-  { id: "community", label: "Community", path: "/community", badge: "NEW" },
+  {
+    id: "consultation",
+    label: "Consultation",
+    path: "/consultation",
+    badge: "📞",
+  },
 ];
 
 const SOCIAL_LINKS: SocialLink[] = [
@@ -193,11 +198,6 @@ export function PublicNavbar() {
                   type="button"
                 >
                   Login
-                </Button>
-              </NavLink>
-              <NavLink to="/signup" onClick={() => setMobileOpen(false)}>
-                <Button className="w-full" size="sm" type="button">
-                  Sign Up
                 </Button>
               </NavLink>
             </div>
