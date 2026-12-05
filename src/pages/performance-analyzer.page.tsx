@@ -9,6 +9,9 @@ import {
   requestWebsiteAnalysis,
   type PerformanceAnalysis,
 } from "@features/performance-analyzer/api";
+import LoaderAnalyzer from "@shared/ui/molecules/loading-analyzer";
+import { LinkIcon } from "@shared/ui/icons/link-icon";
+import { AnalyzeIcon } from "@shared/ui/icons/analyze-icon";
 
 type RequestState = "idle" | "loading" | "success" | "error";
 
@@ -150,42 +153,43 @@ export function PerformanceAnalyzerPage() {
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
     >
-      <div className="mx-auto max-w-5xl py-4 sm:py-8">
-        <header className="max-w-2xl">
-          <div className="flex items-center gap-2 text-action-primary">
-            <GaugeIcon className="h-5 w-5" />
+      <div className="mx-auto max-w-5xl min-h-[calc(100vh-20rem)] overflow-hidden flex justify-center flex-col py-4 sm:py-8">
+        <header className="w-full text-center">
+          <div className="flex justify-center items-center gap-2 text-action-primary">
             <p className="text-xs font-semibold uppercase tracking-[0.2em]">
-              Performance Analyzer
+              PERFORMANCE INSIGHTS & SPEED AUDIT
             </p>
           </div>
           <h1 className="mt-3 text-3xl font-bold text-text-primary sm:text-4xl">
-            Analyze your website
+            Audit your website’s performance
           </h1>
-          <p className="mt-3 text-text-secondary">
-            See what may be slowing your website down and which improvements to
-            prioritize.
+          <p className="mt-3 text-text-secondary px-0 sm:px-12">
+            Run a comprehensive diagnostic to uncover the hidden bottlenecks
           </p>
         </header>
 
         <form
-          className="mt-8 flex flex-col gap-3 sm:flex-row"
+          className="mt-8 w-full flex flex-col gap-3 sm:flex-row justify-center"
           onSubmit={handleAnalyze}
         >
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 max-w-xl flex-1 justify-center">
             <label className="sr-only" htmlFor="website-url">
               Website URL
             </label>
-            <input
-              aria-describedby={urlError ? "website-url-error" : undefined}
-              aria-invalid={Boolean(urlError)}
-              className="h-12 w-full rounded-lg border border-border-default bg-bg-surface px-4 text-text-primary outline-none transition placeholder:text-text-tertiary focus:border-action-primary focus:ring-2 focus:ring-focus/40"
-              id="website-url"
-              inputMode="url"
-              onChange={(event) => resetForUrlChange(event.target.value)}
-              placeholder="https://kodebin.dev"
-              type="text"
-              value={urlInput}
-            />
+            <div className="relative">
+              <LinkIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-text-tertiary" />
+              <input
+                aria-describedby={urlError ? "website-url-error" : undefined}
+                aria-invalid={Boolean(urlError)}
+                className="h-12 w-full rounded-lg bg-bg-surface pl-11 pr-4 text-text-primary outline-none transition placeholder:text-text-tertiary focus:border-action-primary focus:ring-2 focus:ring-focus/40"
+                id="website-url"
+                inputMode="url"
+                onChange={(event) => resetForUrlChange(event.target.value)}
+                placeholder="https://yourwebsite.com"
+                type="text"
+                value={urlInput}
+              />
+            </div>
             {urlError ? (
               <p className="mt-2 text-sm text-danger" id="website-url-error">
                 {urlError}
@@ -193,83 +197,67 @@ export function PerformanceAnalyzerPage() {
             ) : null}
           </div>
           <Button
-            className="shrink-0"
+            className="shrink-0 bg-warning-500 hover:bg-warning-500/90"
             loading={analysisState === "loading"}
             size="lg"
             type="submit"
           >
-            {analysisState === "loading" ? "Analyzing..." : "Analyze"}
+            {analysisState === "loading" ? (
+              <div className="bg-inherit flex items-center justify-center gap-2">
+                <img
+                  alt={`${hostname} logo`}
+                  className="h-6 w-6 object-contain sm:h-6 sm:w-6 animate-pulse"
+                  height="20"
+                  src={faviconUrl}
+                  width="20"
+                />
+              </div>
+            ) : (
+              <AnalyzeIcon className="pointer-events-none top-1/2 font-bold h-6 w-6" />
+            )}
+            {analysisState === "loading" ? "Testing..." : "Start Test"}
           </Button>
         </form>
 
-        <section className="mt-8" aria-labelledby="preview-heading">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h2
-              className="text-lg font-semibold text-text-primary"
-              id="preview-heading"
-            >
-              Website preview
-            </h2>
-            {analysisState === "loading" ? (
-              <p
-                className="text-sm font-medium text-action-primary"
-                aria-live="polite"
-              >
-                {loadingMessages[loadingMessageIndex]}
-              </p>
-            ) : null}
+        {analysisState === "loading" ? (
+          <div className="w-full mt-8">
+            <LoaderAnalyzer />
           </div>
+        ) : null}
 
-          <div className="relative min-h-72 overflow-hidden rounded-xl bg-border-default p-[2px]">
-            {analysisState === "loading" ? (
-              <div
-                aria-hidden="true"
-                className="absolute -inset-[130%] animate-[spin_3s_ease-in-out_infinite] bg-[conic-gradient(#22c55e,#3b82f6,#f59e0b,#ef4444,#22c55e)]"
-              />
-            ) : null}
-            <div className="relative flex min-h-72 max-h-[34rem] overflow-y-auto rounded-xl bg-bg-surface">
-              {analysis?.imagePreview ? (
-                <img
-                  alt={`Full-page preview of ${validatedUrl}`}
-                  className="h-auto w-full self-start"
-                  src={analysis.imagePreview}
-                />
-              ) : faviconUrl ? (
-                <div className="flex min-h-72 w-full flex-col items-center justify-center gap-4 px-6 text-center">
+        {analysisState === "success" ? (
+          <section className="mt-8" aria-labelledby="preview-heading">
+            <div className="relative min-h-72 overflow-hidden p-[2px]">
+              <div className="relative flex min-h-72 max-h-[34rem] overflow-y-auto rounded-xl bg-bg-surface">
+                {analysis?.imagePreview ? (
                   <img
-                    alt={`${hostname} logo`}
-                    className={`h-24 w-24 object-contain sm:h-32 sm:w-32 ${
-                      analysisState === "loading" ? "animate-pulse" : ""
-                    }`}
-                    height="128"
-                    src={faviconUrl}
-                    width="128"
+                    alt={`Full-page preview of ${validatedUrl}`}
+                    className="h-auto w-full self-start"
+                    src={analysis.imagePreview}
                   />
-                  <p className="text-sm font-medium text-text-secondary">
-                    {hostname}
-                  </p>
-                  {analysisState === "success" ? (
-                    <p className="text-xs text-text-tertiary">
-                      PageSpeed did not return a final screenshot.
+                ) : faviconUrl ? (
+                  <div className="flex min-h-72 w-full flex-col items-center justify-center gap-4 px-6 text-center">
+                    <p className="text-sm font-medium text-text-secondary">
+                      {hostname}
                     </p>
-                  ) : null}
-                </div>
-              ) : (
-                <div className="flex min-h-72 w-full items-center justify-center px-6 text-center text-sm text-text-tertiary">
-                  ENTER A WEBSITE TO ANALYZE
-                </div>
-              )}
-              {analysisState === "loading" ? (
-                <div className="absolute right-4 top-4 rounded-lg bg-bg-surface/95 px-4 py-3 text-sm font-semibold text-text-primary shadow-md">
-                  Analyzing performance...
-                </div>
-              ) : null}
+                    {analysisState === "success" ? (
+                      <p className="text-xs text-text-tertiary">
+                        PageSpeed did not return a final screenshot.
+                      </p>
+                    ) : null}
+                  </div>
+                ) : (
+                  <div className="flex min-h-72 w-full items-center justify-center px-6 text-center text-sm text-text-tertiary">
+                    ENTER A WEBSITE TO ANALYZE
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        ) : null}
 
         {analysisError ? (
-          <p className="mt-6 text-sm text-danger" role="alert">
+          <p className="mt-6 text-sm text-danger pl-0 sm:pl-36" role="alert">
             {analysisError}
           </p>
         ) : null}

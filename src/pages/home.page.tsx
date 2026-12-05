@@ -17,6 +17,7 @@ import {
   ShieldIcon,
   SignalIcon,
   YoutubeIcon,
+  ElementListIcon,
 } from "@shared/ui/icons";
 
 const FEATURE_CARDS = [
@@ -39,6 +40,16 @@ const FEATURE_CARDS = [
     linkClass: "text-purple-400 hover:text-purple-300",
     linkLabel: "Read Tutorials",
     href: "/deep-dive",
+  },
+  {
+    title: "Elements",
+    description:
+      "Browse a curated collection of web components and elements that you can use to build your site faster.",
+    Icon: ElementListIcon,
+    iconWrapClass: "bg-purple-500/10 text-purple-400",
+    linkClass: "text-purple-400 hover:text-purple-300",
+    linkLabel: "Browse Elements",
+    href: "/elements",
   },
   {
     title: "YouTube Channel",
@@ -86,7 +97,7 @@ export function HomePage() {
       sidebarCollapsed={sidebarCollapsed}
     >
       <div className="space-y-10 pb-10">
-        <section className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent px-6 py-16 md:px-10">
+        <section className="relative overflow-hidden rounded-2xl px-6 py-16 md:px-10">
           <div className="mx-auto max-w-2xl text-center">
             <h1 className="inline-block no-wrap bg-black px-3 py-1 text-2xl font-extrabold leading-tight md:text-5xl">
               Optimize Your Website
@@ -113,7 +124,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-6 md:p-10">
+        <section className="rounded-2xl p-6 md:p-10">
           <div className="max-w-2xl">
             <h2 className="inline-block bg-black px-3 py-1 text-2xl font-bold md:text-3xl">
               Everything You Need to Go Faster
@@ -128,7 +139,7 @@ export function HomePage() {
             <div className="grid gap-4 sm:grid-cols-2">
               {FEATURE_CARDS.map((card) => (
                 <div
-                  className="flex flex-col rounded-xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.06]"
+                  className="flex flex-col rounded-xl  p-5 transition-colors"
                   key={card.title}
                 >
                   <span
@@ -154,7 +165,7 @@ export function HomePage() {
               ))}
             </div>
 
-            <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-gradient-to-br from-success-500/10 via-white/[0.02] to-transparent p-6">
+            <div className="flex flex-col justify-between p-6">
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-text-tertiary">
@@ -180,9 +191,9 @@ export function HomePage() {
                         {metric.value}
                       </span>
                     </div>
-                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                    <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-white/10">
                       <div
-                        className="h-full rounded-full"
+                        className="h-full rounded-md"
                         style={{
                           backgroundColor: metric.color,
                           width: `${metric.value}%`,
@@ -219,7 +230,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className="grid gap-6 rounded-2xl border border-white/10 bg-white/[0.04] p-6 md:grid-cols-[1.2fr_1fr] md:p-10">
+        <section className="grid gap-6 rounded-2xl p-6 md:grid-cols-[1.2fr_1fr] md:p-10">
           <div>
             <h2 className="inline-block bg-black px-3 py-1 text-3xl font-bold">
               Build Anything. <br /> Make It Fast.
@@ -256,7 +267,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center">
+        <section className="rounded-2xl p-8 text-center">
           <h3 className="inline-block bg-black px-3 py-1 text-3xl font-bold">
             Built Around What Actually Moves the Needle
           </h3>

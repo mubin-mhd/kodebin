@@ -15,3 +15,4 @@ export { CloudIcon } from "./cloud-icon";
 export { ChartIcon } from "./chart-icon";
 export { SignalIcon } from "./signal-icon";
 export { AccessibilityIcon } from "./accessibility-icon";
+export { ElementIcon, ElementListIcon, ComponentIcon } from "./element-icons";

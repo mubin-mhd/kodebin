@@ -28,6 +28,7 @@ const NAV_ITEMS: PublicNavItem[] = [
     path: "/performance-analyzer",
   },
   { id: "deep-dive", label: "Deep Dive", path: "/deep-dive" },
+  // { id: "elements", label: "Elements", path: "/elements" },
   {
     id: "consultation",
     label: "Consultation",
