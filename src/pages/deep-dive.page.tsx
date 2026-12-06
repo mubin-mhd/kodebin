@@ -13,6 +13,7 @@ import {
 } from "@features/deep-dive/components";
 import type { DeepDiveSectionType } from "@features/deep-dive/api";
 import { useDeepDive } from "@features/deep-dive/useDeepDive";
+import MarkdownRenderer from "@shared/ui/organisms/markdown/MarkdownRenderer";
 
 const TAB_ORDER: { type: DeepDiveSectionType; label: string }[] = [
   { type: "WATCH", label: "Watch" },
@@ -159,12 +160,12 @@ export function DeepDivePage() {
                   {sectionsOfType(activeTab).length === 0 ? (
                     <p className="px-1 text-text-tertiary">Nothing here yet.</p>
                   ) : (
-                    sectionsOfType(activeTab).map((section) => (
-                      <DeepDiveSectionRenderer
-                        key={section.id}
-                        section={section}
-                      />
-                    ))
+                    sectionsOfType(activeTab).map((section) => {
+                      console.log("Rendering section:", section);
+                      return (
+                        <MarkdownRenderer content={section?.contentHtml} />
+                      );
+                    })
                   )}
                 </div>
               </div>
