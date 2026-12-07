@@ -37,7 +37,7 @@ export function MdThead({ className, node: _node, ...rest }: TheadProps) {
 export function MdTbody({ className, node: _node, ...rest }: TbodyProps) {
   return (
     <tbody
-      className={`divide-y divide-slate-200/70 dark:divide-slate-800 ${className ?? ""}`}
+      className={`divide-y divide-slate-200/70 dark:divide-slate-800 bg-slate-900 ${className ?? ""}`}
       {...rest}
     />
   );

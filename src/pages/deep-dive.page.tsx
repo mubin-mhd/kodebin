@@ -7,7 +7,6 @@ import { useDocumentMeta } from "@shared/hooks";
 import { cn } from "@design-system/utils";
 import {
   DeepDiveHeader,
-  DeepDiveSectionRenderer,
   EpisodeList,
   NextEpisodeNav,
 } from "@features/deep-dive/components";
@@ -100,9 +99,10 @@ export function DeepDivePage() {
 
   return (
     <DashboardLayout
-      containerClassName="bg-bg-surface"
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
+      containerClassName="bg-bg-muted"
+      isSoon={false}
     >
       {isLoading ? (
         <DeepDiveSkeleton />
@@ -156,7 +156,7 @@ export function DeepDivePage() {
                   })}
                 </div>
 
-                <div className="mt-6 space-y-6">
+                <div className="space-y-6 rounded-md">
                   {sectionsOfType(activeTab).length === 0 ? (
                     <p className="px-1 text-text-tertiary">Nothing here yet.</p>
                   ) : (

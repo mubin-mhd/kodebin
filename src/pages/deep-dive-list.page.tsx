@@ -49,21 +49,23 @@ function SeriesCard({ item }: { item: DeepDiveListItem }) {
     <li>
       <Link
         to={`/deep-dive/${item.slug}`}
-        className="group flex items-center gap-5 rounded-2xl border border-border-subtle bg-bg-surface p-5 transition-colors hover:border-action-primary/40 hover:bg-bg-muted"
+        className="group flex flex-col sm:flex-row items-center gap-5 rounded-xl border border-border-subtle bg-bg-surface p-5 transition-colors hover:border-action-primary/40"
       >
         {item.imageUrl ? (
-          <img
-            src={item.imageUrl}
-            alt=""
-            className="h-24 w-24 shrink-0 rounded-2xl object-cover"
-          />
+          <div className="flex h-24 w-full sm:h-24 sm:w-24 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-action-primary to-action-primary-hover text-white">
+            <img
+              src={item.imageUrl}
+              alt=""
+              className="h-10 w-10 shrink-0 rounded-xl object-cover"
+            />
+          </div>
         ) : (
-          <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-action-primary to-action-primary-hover text-white">
-            <BookIcon className="h-7 w-7" />
+          <div className="flex h-24 w-full sm:h-24 sm:w-24 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-action-primary to-action-primary-hover text-white">
+            <BookIcon className="h-10 w-10" />
           </div>
         )}
 
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 w-full sm:flex-1">
           <h2 className="mt-2 text-lg font-semibold text-text-primary transition-colors group-hover:text-white">
             {item.title}
           </h2>
@@ -81,7 +83,7 @@ function SeriesCard({ item }: { item: DeepDiveListItem }) {
           </div>
         </div>
 
-        <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-subtle text-text-tertiary transition group-hover:border-action-primary/40 group-hover:text-text-primary">
+        <span className="mt-1 hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-subtle text-text-tertiary transition group-hover:border-action-primary/40 group-hover:text-text-primary">
           <ArrowRightIcon className="h-5 w-5 transition group-hover:translate-x-0.5" />
         </span>
       </Link>
@@ -108,6 +110,8 @@ export function DeepDiveListPage() {
     <DashboardLayout
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
+      isSoon={false}
+      containerClassName="bg-bg-muted h-svh"
     >
       <div className="mx-auto max-w-3xl">
         <header className="mb-10 flex items-start justify-between gap-6">

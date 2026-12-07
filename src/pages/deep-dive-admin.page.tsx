@@ -418,6 +418,8 @@ export function DeepDiveAdminPage() {
     <DashboardLayout
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
+      isSoon={false}
+      containerClassName="bg-bg-muted h-screen"
     >
       <div className="mx-auto max-w-3xl">
         <header className="mb-8 flex items-start justify-between gap-6">

@@ -121,7 +121,7 @@ export function MdBlockquote({
 
   return (
     <blockquote
-      className={`my-7 border-l-[3px] border-slate-300 pl-5 text-slate-600 dark:border-slate-600 dark:text-slate-400 [&>p]:my-3 [&>p]:text-inherit [&>p:first-child]:mt-0 [&>p:last-child]:mb-0 ${className ?? ""}`}
+      className={`my-7 p-4 rounded-l-md shadow-bg- border-l-4 bg-bg-surface border-warning-500 [&>p]:my-3 [&>p]:text-inherit [&>p:first-child]:mt-0 [&>p:last-child]:mb-0 ${className ?? ""}`}
       {...rest}
     >
       {children}

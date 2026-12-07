@@ -149,7 +149,7 @@ export function PerformanceAnalyzerPage() {
 
   return (
     <DashboardLayout
-      isSoon={false}
+      isSoon={true}
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
     >

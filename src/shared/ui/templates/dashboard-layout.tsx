@@ -31,7 +31,10 @@ export function DashboardLayout({
         <PublicNavbar />
         {isSoon && (
           <div className="px-3 py-3 text-base md:text-lg w-full text-white bg-warning-500 h-14 md:h-20 flex items-center justify-center">
-            More features are coming soon. <strong>Stay tuned.</strong>
+            <a href="/consultation" className="underline mr-2">
+              <strong>Get in Touch </strong>
+            </a>{" "}
+            <span>to Boost & Optimize Your Website</span>
           </div>
         )}
         <main className="min-w-0">

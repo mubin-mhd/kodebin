@@ -15,10 +15,7 @@ export function EpisodeList({
   currentSlug,
 }: EpisodeListProps) {
   return (
-    <nav
-      aria-label="Episodes in this series"
-      className="rounded-xl bg-bg-surface p-4 sm:p-5"
-    >
+    <nav aria-label="Episodes in this series" className="rounded-md p-4 sm:p-5">
       <p className="px-2 text-xs font-bold uppercase tracking-[0.2em] text-text-tertiary">
         In this series
       </p>

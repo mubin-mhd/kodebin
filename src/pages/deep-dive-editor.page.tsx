@@ -54,6 +54,8 @@ export function DeepDiveEditorPage() {
     <DashboardLayout
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
+      isSoon={false}
+      containerClassName="bg-bg-muted h-full"
     >
       {sectionQuery.isLoading ? (
         <div className="flex min-h-[60vh] items-center justify-center">
@@ -90,13 +92,13 @@ export function DeepDiveEditorPage() {
             />
           </div>
 
-          <div className="rounded-xl border border-border-default bg-bg-surface">
+          <div className="rounded-xl border border-border-default">
             <BlockNoteEditor
               initialContent={
                 (sectionQuery.data.contentJson ?? undefined) as never
               }
               onChange={handleChange}
-              className="py-4"
+              className=""
             />
           </div>
 

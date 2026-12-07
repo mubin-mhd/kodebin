@@ -24,7 +24,7 @@ export function MarkdownRenderer({
 }: MarkdownRendererProps) {
   return (
     <article
-      className={`mx-auto w-full max-w-[44rem] break-words [&>:first-child]:mt-0 [&>:last-child]:mb-0 ${className}`}
+      className={`w-full max-w-full px-4 py-4 break-words [&>:first-child]:mt-0 [&>:last-child]:mb-0 ${className}`}
     >
       <ReactMarkdown
         remarkPlugins={remarkPlugins}

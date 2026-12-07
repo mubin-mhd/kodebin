@@ -22,14 +22,11 @@ export function DeepDiveHeader({ series, episode }: DeepDiveHeaderProps) {
           {episode.title}
         </h1>
         {episode.description ? (
-          <p className="mt-4 max-w-2xl text-lg text-text-secondary">
+          <p className="mt-4 max-w-2xl text-lg text-warning-500">
             {episode.description}
           </p>
         ) : null}
       </div>
-      <Button variant="ghost" size="md" className="border boder default mt-3">
-        Watch Video
-      </Button>
     </header>
   );
 }

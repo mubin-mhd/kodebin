@@ -56,6 +56,7 @@ export function ConsultationPage() {
       isSoon={false}
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
+      containerClassName="bg-bg-muted h-svh"
     >
       <div className="mx-auto max-w-3xl py-4 sm:py-8">
         <header className="max-w-2xl">
@@ -82,10 +83,7 @@ export function ConsultationPage() {
             </p>
           </section>
         ) : (
-          <form
-            className="mt-8 space-y-6 border-t border-border-subtle pt-8"
-            onSubmit={handleSubmit}
-          >
+          <form className="space-y-6 pt-8" onSubmit={handleSubmit}>
             <div>
               <label
                 className="mb-2 block text-sm font-medium text-text-primary"
@@ -94,6 +92,7 @@ export function ConsultationPage() {
                 Full name
               </label>
               <Input
+                size="lg"
                 autoComplete="name"
                 id="fullName"
                 maxLength={120}
@@ -110,6 +109,7 @@ export function ConsultationPage() {
                 Website URL
               </label>
               <Input
+                size="lg"
                 defaultValue={searchParams.get("website") ?? ""}
                 id="websiteUrl"
                 name="websiteUrl"
@@ -126,22 +126,36 @@ export function ConsultationPage() {
               >
                 Objective of optimization
               </label>
-              <select
-                className="h-11 w-full rounded-md border border-border-default bg-bg-surface px-3 text-text-primary outline-none transition-colors hover:border-border-strong focus:border-action-primary focus:ring-2 focus:ring-focus"
-                defaultValue=""
-                id="objective"
-                name="objective"
-                required
-              >
-                <option disabled value="">
-                  Select an objective
-                </option>
-                {CONSULTATION_OBJECTIVES.map((objective) => (
-                  <option key={objective.key} value={objective.key}>
-                    {objective.label}
+              <div className="relative">
+                <select
+                  className="h-12 w-full appearance-none rounded-md bg-bg-surface pl-3 pr-11 text-text-primary outline-none transition-colors hover:border-border-strong focus:border-action-primary focus:ring-2 focus:ring-focus"
+                  defaultValue=""
+                  id="objective"
+                  name="objective"
+                  required
+                >
+                  <option disabled value="">
+                    Select an objective
                   </option>
-                ))}
-              </select>
+                  {CONSULTATION_OBJECTIVES.map((objective) => (
+                    <option key={objective.key} value={objective.key}>
+                      {objective.label}
+                    </option>
+                  ))}
+                </select>
+                <svg
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  viewBox="0 0 24 24"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2">
@@ -153,6 +167,7 @@ export function ConsultationPage() {
                   WhatsApp number
                 </label>
                 <Input
+                  size="lg"
                   autoComplete="tel"
                   id="whatsapp"
                   name="whatsapp"
@@ -169,6 +184,7 @@ export function ConsultationPage() {
                   Email
                 </label>
                 <Input
+                  size="lg"
                   autoComplete="email"
                   id="email"
                   name="email"
@@ -184,7 +200,12 @@ export function ConsultationPage() {
               </p>
             ) : null}
 
-            <Button loading={submitState === "loading"} size="lg" type="submit">
+            <Button
+              className="w-full rounded-md"
+              loading={submitState === "loading"}
+              size="lg"
+              type="submit"
+            >
               {submitState === "loading" ? "Submitting..." : "Submit"}
             </Button>
           </form>
