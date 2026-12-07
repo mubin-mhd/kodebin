@@ -6,7 +6,7 @@ import {
 } from "@design-system/components/atoms/Input/contract";
 import { cn } from "@design-system/utils";
 
-type InputProps = InputHTMLAttributes<HTMLInputElement> & {
+type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & {
   hasError?: boolean;
   size?: InputSize;
 };
