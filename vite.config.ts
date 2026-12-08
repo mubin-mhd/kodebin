@@ -56,6 +56,10 @@ export default defineConfig(({ mode }) => {
           target: apiProxyTarget,
           changeOrigin: true,
         },
+        "/api/v1/elements": {
+          target: apiProxyTarget,
+          changeOrigin: true,
+        },
       },
     },
   };

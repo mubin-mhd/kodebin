@@ -46,20 +46,10 @@ const FEATURE_CARDS = [
     description:
       "Browse a curated collection of web components and elements that you can use to build your site faster.",
     Icon: ElementListIcon,
-    iconWrapClass: "bg-purple-500/10 text-purple-400",
-    linkClass: "text-purple-400 hover:text-purple-300",
+    iconWrapClass: "bg-warning-500/10 text-warning-500",
+    linkClass: "text-warning-500 hover:text-warning-300",
     linkLabel: "Browse Elements",
     href: "/elements",
-  },
-  {
-    title: "YouTube Channel",
-    description:
-      "Watch quick tips, deep dives, and real-world performance optimization breakdowns.",
-    Icon: YoutubeIcon,
-    iconWrapClass: "bg-danger-500/10 text-danger-500",
-    linkClass: "text-danger-500 hover:text-danger-700",
-    linkLabel: "Watch Now",
-    href: "https://www.youtube.com/@kodebin1455",
   },
 ];
 
@@ -275,7 +265,7 @@ export function HomePage() {
             Every tool, tutorial, and checklist we ship is grounded in the
             metrics that shape real-world web performance.
           </p>
-          <div className="mt-8 flex flex-wrap items-start justify-center w-full gap-3 md:gap-4">
+          <div className="mt-8 flex flex-wrap items-start justify-center w-full gap-1 md:gap-4">
             {TECH_STACK_TOOLS.map((tool) => (
               <div
                 className="tech-logo-hover flex w-20 flex-col items-center gap-2 md:w-24"

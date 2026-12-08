@@ -42,12 +42,32 @@ function DeepDiveFallback() {
   );
 }
 
+const ElementDetailPage = lazy(() =>
+  import("@pages/element-detail.page").then((module) => ({
+    default: module.ElementDetailPage,
+  })),
+);
+
+const ElementsFavoritesPage = lazy(() =>
+  import("@pages/elements-favorites.page").then((module) => ({
+    default: module.ElementsFavoritesPage,
+  })),
+);
+
 export function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/deep-dive" element={<DeepDiveListPage />} />
       <Route path="/elements" element={<ElementsPage />} />
+      <Route
+        path="/elements/:slug"
+        element={
+          <Suspense fallback={<DeepDiveFallback />}>
+            <ElementDetailPage />
+          </Suspense>
+        }
+      />
       <Route
         path="/performance-analyzer"
         element={<PerformanceAnalyzerPage />}
@@ -71,6 +91,14 @@ export function AppRouter() {
       />
       <Route element={<ProtectedRoute />}>
         <Route path="/profile" element={<ProfilePage />} />
+        <Route
+          path="/elements/favorites"
+          element={
+            <Suspense fallback={<DeepDiveFallback />}>
+              <ElementsFavoritesPage />
+            </Suspense>
+          }
+        />
         <Route
           path="/deep-dive/admin"
           element={

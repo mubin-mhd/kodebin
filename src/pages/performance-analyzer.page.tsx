@@ -152,6 +152,7 @@ export function PerformanceAnalyzerPage() {
       isSoon={true}
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
+      containerClassName="min-h-svh h-full"
     >
       <div className="mx-auto max-w-5xl min-h-[calc(100vh-20rem)] overflow-hidden flex justify-center flex-col py-4 sm:py-8">
         <header className="w-full text-center">
@@ -181,7 +182,7 @@ export function PerformanceAnalyzerPage() {
               <input
                 aria-describedby={urlError ? "website-url-error" : undefined}
                 aria-invalid={Boolean(urlError)}
-                className="h-12 w-full rounded-lg bg-bg-surface pl-11 pr-4 text-text-primary outline-none transition placeholder:text-text-tertiary focus:border-action-primary focus:ring-2 focus:ring-focus/40"
+                className="h-12 w-full rounded-lg bg-bg-muted border border-bg-muted pl-11 pr-4 text-text-primary outline-none transition placeholder:text-text-tertiary focus:border-white focus:ring-1 focus:ring-focus/40"
                 id="website-url"
                 inputMode="url"
                 onChange={(event) => resetForUrlChange(event.target.value)}
@@ -197,7 +198,7 @@ export function PerformanceAnalyzerPage() {
             ) : null}
           </div>
           <Button
-            className="shrink-0 bg-warning-500 hover:bg-warning-500/90"
+            className="shrink-0 border-none bg-warning-500 hover:bg-warning-500/90"
             loading={analysisState === "loading"}
             size="lg"
             type="submit"

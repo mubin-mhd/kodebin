@@ -101,7 +101,7 @@ export function DeepDivePage() {
     <DashboardLayout
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
-      containerClassName="bg-bg-muted"
+      containerClassName="bg-bg-muted min-h-svh h-full"
       isSoon={false}
     >
       {isLoading ? (
@@ -117,7 +117,7 @@ export function DeepDivePage() {
           description="We couldn't load this Deep Dive. Please try again."
         />
       ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_18rem]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_18rem] mx-auto max-w-[1440px] sm:px-8">
           <div className="min-w-0 space-y-6">
             <DeepDiveHeader series={series} episode={episode} />
 

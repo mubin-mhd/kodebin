@@ -55,7 +55,7 @@ export function DeepDiveEditorPage() {
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
       isSoon={false}
-      containerClassName="bg-bg-muted h-full"
+      containerClassName="bg-bg-muted h-screen min-h-svh h-full"
     >
       {sectionQuery.isLoading ? (
         <div className="flex min-h-[60vh] items-center justify-center">

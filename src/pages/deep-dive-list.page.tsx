@@ -111,7 +111,7 @@ export function DeepDiveListPage() {
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
       isSoon={false}
-      containerClassName="bg-bg-muted h-svh"
+      containerClassName="bg-bg-muted min-h-svh h-full"
     >
       <div className="mx-auto max-w-3xl">
         <header className="mb-10 flex items-start justify-between gap-6">

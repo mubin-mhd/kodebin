@@ -56,7 +56,7 @@ export function ConsultationPage() {
       isSoon={false}
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
-      containerClassName="bg-bg-muted h-svh"
+      containerClassName="bg-bg-muted h-screen min-h-screen h-full"
     >
       <div className="mx-auto max-w-3xl py-4 sm:py-8">
         <header className="max-w-2xl">

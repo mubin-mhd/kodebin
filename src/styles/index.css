@@ -65,3 +65,27 @@
 		filter: drop-shadow(0 10px 18px rgb(59 130 246 / 0.25));
 	}
 }
+
+.neu-pattern {
+  /* light & dark shadows = the neumorphism effect */
+  --neu-light: rgba(255, 255, 255, 0.85);
+  --neu-dark: rgba(0, 0, 0, 0.14);
+  filter: drop-shadow(-6px -6px 8px var(--neu-light))
+    drop-shadow(6px 6px 10px var(--neu-dark));
+}
+
+.dark .neu-pattern {
+  --neu-light: rgba(255, 255, 255, 0.05);
+  --neu-dark: rgba(0, 0, 0, 0.55);
+}
+
+/* The logo silhouette, used as a repeating mask */
+.neu-pattern-shape {
+  --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M26 16H94Q100 16 100 22V94Q100 100 94 100H32L48 84H80V32H37.6V84L20 101.6V22Q20 16 26 16Z'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--logo);
+  mask-image: var(--logo);
+  -webkit-mask-size: 179px 179px;
+  mask-size: 179px 179px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}

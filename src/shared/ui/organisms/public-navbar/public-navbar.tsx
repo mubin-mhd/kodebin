@@ -21,14 +21,13 @@ type SocialLink = {
 };
 
 const NAV_ITEMS: PublicNavItem[] = [
-  { id: "home", label: "Home", path: "/" },
   {
     id: "performance-analyzer",
     label: "Performance Analyzer",
     path: "/performance-analyzer",
   },
   { id: "deep-dive", label: "Deep Dive", path: "/deep-dive" },
-  // { id: "elements", label: "Elements", path: "/elements" },
+  { id: "elements", label: "Elements", path: "/elements" },
   {
     id: "consultation",
     label: "Consultation",
@@ -155,11 +154,11 @@ export function PublicNavbar() {
         </nav>
 
         <div className="ml-auto hidden items-center gap-2 md:flex">
-          <NavLink to="/login">
+          {/* <NavLink to="/login">
             <Button size="sm" variant="ghost" type="button">
               Login
             </Button>
-          </NavLink>
+          </NavLink> */}
           <SocialLinks />
         </div>
 
@@ -190,7 +189,7 @@ export function PublicNavbar() {
             <div className="mt-2 flex items-center gap-1 border-t border-border-subtle pt-3">
               <SocialLinks />
             </div>
-            <div className="flex flex-col gap-2">
+            {/* <div className="flex flex-col gap-2">
               <NavLink to="/login" onClick={() => setMobileOpen(false)}>
                 <Button
                   className="w-full"
@@ -201,7 +200,7 @@ export function PublicNavbar() {
                   Login
                 </Button>
               </NavLink>
-            </div>
+            </div> */}
           </nav>
         </div>
       </div>
