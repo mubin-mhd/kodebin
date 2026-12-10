@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useAuth } from "@hooks/useAuth";
+import { useAdminAccess } from "@features/elements/hooks/use-admin-access";
 import { Link, useSearchParams } from "react-router-dom";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { DashboardLayout } from "@shared/ui/templates/dashboard-layout";
@@ -45,6 +47,8 @@ function GridSkeleton() {
 export function ElementsPage() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [params, setParams] = useSearchParams();
+  const { user } = useAuth();
+  const { data: isAdmin } = useAdminAccess(Boolean(user));
 
   useDocumentMeta({
     title: "Elements | Kodebin",
@@ -91,12 +95,22 @@ export function ElementsPage() {
             <h1 className="text-4xl font-bold text-text-primary">
               Build interfaces <p>With atomic design</p>
             </h1>
-            <Link
-              to="/elements/favorites"
-              className="shrink-0 border border-border-subtle px-4 py-2 text-sm text-text-secondary hover:text-text-primary"
-            >
-              <FavoritesIcon className="w-8 h-8" />
-            </Link>
+            <div className="flex shrink-0 gap-2">
+              {isAdmin ? (
+                <Link
+                  to="/elements/admin"
+                  className="rounded-xl border border-border-subtle px-4 py-2 text-sm text-action-primary hover:text-action-primary-hover"
+                >
+                  Manage
+                </Link>
+              ) : null}
+              <Link
+                to="/elements/favorites"
+                className="rounded-xl border border-border-subtle px-4 py-2 text-sm text-text-secondary hover:text-text-primary"
+              >
+                Favorites
+              </Link>
+            </div>
           </div>
           <p className="mt-3 text-lg text-text-secondary">
             Explore reusable UI components, patterns, and ready-to-use source
@@ -145,7 +159,7 @@ export function ElementsPage() {
           </p>
         ) : (
           <>
-            <ul className="grid gap-5 md:grid-cols-3">
+            <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {data.elements.map((item) => (
                 <ElementCard key={item.slug} item={item} />
               ))}

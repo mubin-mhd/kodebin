@@ -14,7 +14,9 @@ export function TopNavbar({
 }: TopNavbarProps) {
   return (
     <header className={navbarSlots.root}>
-      <div className={`${navbarSlots.container} h-14 sm:h-16`}>
+      <div
+        className={`${navbarSlots.container} h-14 sm:h-16 flex items-center`}
+      >
         <Button
           aria-label="Open sidebar"
           className="md:hidden"
@@ -23,7 +25,7 @@ export function TopNavbar({
           type="button"
           variant="ghost"
         >
-          <span className="text-base">☰</span>
+          <span className="text-2xl">☰</span>
         </Button>
 
         <Button
@@ -34,12 +36,14 @@ export function TopNavbar({
           type="button"
           variant="ghost"
         >
-          {sidebarCollapsed ? "Expand" : "Collapse"}
+          {sidebarCollapsed ? ">>" : "<<"}
         </Button>
 
-        <p className={`${navbarSlots.brand} truncate text-sm sm:text-base`}>
+        <h3
+          className={`${navbarSlots.brand} truncate text-xl md:text-base md:hidden`}
+        >
           Kodebin
-        </p>
+        </h3>
       </div>
     </header>
   );

@@ -32,8 +32,8 @@ export function ElementCodePanel({
   onCopy,
 }: Props) {
   return (
-    <div className="flex h-full min-h-[420px] flex-col bg-[#1f1f1f]">
-      <div className="flex items-center justify-between px-4 pt-3">
+    <div className="flex h-full min-h-[420px] flex-col bg-[#1f1f1f] w-full overflow-x-auto">
+      <div className="flex items-center justify-between px-4 py-3.5">
         <div role="tablist" aria-label="Code language" className="flex gap-1">
           {(["html", "css"] as const).map((key) => (
             <button
@@ -63,7 +63,7 @@ export function ElementCodePanel({
         </button>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-auto px-2 py-3">
+      <div className="min-h-0 flex-1 overflow-auto px-1">
         {tab === "html" ? (
           <CodeMirror
             value={html}
@@ -98,7 +98,10 @@ export function ElementCodePanel({
             </button>
           </>
         ) : (
-          <span className="text-text-tertiary">Edits stay in your browser</span>
+          <div className="flex items-center gap-1 pt-2 justify-end w-full">
+            <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse"></div>
+            <span className="text-text-tertiary text-xs">Live edit</span>
+          </div>
         )}
       </div>
     </div>

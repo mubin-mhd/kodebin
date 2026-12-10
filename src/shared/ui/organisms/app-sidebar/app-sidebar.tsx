@@ -27,7 +27,8 @@ type MenuIconName =
   | "signup"
   | "deepdive"
   | "analyzer"
-  | "admin";
+  | "manage-deepdive"
+  | "manage-elements";
 
 type SidebarItem = {
   badge?: string;
@@ -74,10 +75,17 @@ const SIDEBAR_ITEMS: SidebarItem[] = [
     badge: "NEW",
   },
   {
-    id: "admin",
-    icon: "admin",
-    label: "Admin",
+    id: "manage-deepdive",
+    icon: "manage-deepdive",
+    label: "Manage Deep Dive",
     path: "/deep-dive/admin",
+    section: "admin",
+  },
+  {
+    id: "manage-elements",
+    icon: "manage-elements",
+    label: "Manage Elements",
+    path: "/elements/admin",
     section: "admin",
   },
   {
@@ -121,7 +129,9 @@ function MenuIcon({ icon }: { icon: MenuIconName }) {
       return <BookIcon className={iconClass} />;
     case "analyzer":
       return <GaugeIcon className={iconClass} />;
-    case "admin":
+    case "manage-deepdive":
+      return <ShieldIcon className={iconClass} />;
+    case "manage-elements":
       return <ShieldIcon className={iconClass} />;
     default:
       return null;
@@ -241,7 +251,7 @@ export function AppSidebar({
             <img
               alt="kodebin"
               className="h-full w-full object-cover mt-4"
-              src="./images/kodebin.webp"
+              src="../../images/kodebin.webp"
             />
           </NavLink>
         </div>

@@ -1,5 +1,7 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "@hooks/useAuth";
+import { useAdminAccess } from "@features/elements/hooks/use-admin-access";
 import { Button } from "@shared/ui/atoms/button";
 import { DashboardLayout } from "@shared/ui/templates/dashboard-layout";
 import { useDocumentMeta } from "@shared/hooks";
@@ -85,6 +87,9 @@ export function PerformanceAnalyzerPage() {
   const [analysis, setAnalysis] = useState<PerformanceAnalysis | null>(null);
   const [loadingMessageIndex, setLoadingMessageIndex] = useState(0);
 
+  const { user } = useAuth();
+  const { data: isAdmin } = useAdminAccess(Boolean(user));
+
   useDocumentMeta({
     title: "Website Performance Analyzer | Kodebin",
     description:
@@ -149,7 +154,7 @@ export function PerformanceAnalyzerPage() {
 
   return (
     <DashboardLayout
-      isSoon={true}
+      isSoon={!isAdmin}
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
       containerClassName="min-h-svh h-full"

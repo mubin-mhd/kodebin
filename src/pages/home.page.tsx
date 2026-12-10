@@ -85,6 +85,7 @@ export function HomePage() {
     <DashboardLayout
       onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
       sidebarCollapsed={sidebarCollapsed}
+      isSoon={false}
     >
       <div className="space-y-10 pb-10">
         <section className="relative overflow-hidden rounded-2xl px-6 py-16 md:px-10">

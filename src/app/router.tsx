@@ -54,6 +54,17 @@ const ElementsFavoritesPage = lazy(() =>
   })),
 );
 
+const ElementsAdminPage = lazy(() =>
+  import("@pages/elements-admin.page").then((module) => ({
+    default: module.ElementsAdminPage,
+  })),
+);
+
+const ElementEditorPage = lazy(() =>
+  import("@pages/element-editor.page").then((module) => ({
+    default: module.ElementEditorPage,
+  })),
+);
 export function AppRouter() {
   return (
     <Routes>
@@ -96,6 +107,30 @@ export function AppRouter() {
           element={
             <Suspense fallback={<DeepDiveFallback />}>
               <ElementsFavoritesPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/elements/admin"
+          element={
+            <Suspense fallback={<DeepDiveFallback />}>
+              <ElementsAdminPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/elements/admin/new"
+          element={
+            <Suspense fallback={<DeepDiveFallback />}>
+              <ElementEditorPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/elements/admin/:slug/edit"
+          element={
+            <Suspense fallback={<DeepDiveFallback />}>
+              <ElementEditorPage />
             </Suspense>
           }
         />

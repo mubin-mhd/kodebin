@@ -45,16 +45,6 @@ export function ElementActionBar({
 
       <span className="hidden h-8 w-px bg-border-subtle sm:block" />
 
-      <button
-        type="button"
-        disabled
-        title="Coming soon"
-        className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-text-tertiary"
-      >
-        Copy to Figma
-        <span className="rounded bg-bg-muted px-1.5 py-0.5 text-xs">soon</span>
-      </button>
-
       <div ref={menuRef} className="relative">
         <button
           type="button"

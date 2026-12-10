@@ -143,7 +143,7 @@ function DetailView({ item }: { item: ElementDetail }) {
       </div>
 
       <div className="grid overflow-hidden rounded-2xl border border-border-subtle lg:grid-cols-2">
-        <div className="flex min-h-[420px] flex-col">
+        <div className="flex min-h-[420px] w-full flex-col">
           <ElementPreviewToolbar
             background={background}
             onBackgroundChange={setBackground}
