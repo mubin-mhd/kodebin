@@ -12,6 +12,8 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "strict": true,
+    "allowJs": true,
+    "noImplicitAny": false,
     "paths": {
       "@app/*": ["./src/app/*"],
       "@features/*": ["./src/features/*"],

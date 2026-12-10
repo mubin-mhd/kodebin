@@ -204,16 +204,6 @@ export function useProvideAuth() {
   );
 }
 
-/**
- * @typedef {Object} AuthContextValue
- * @property {any} [user]
- * @property {(...args: any[]) => any} [login]
- * @property {() => void} [logout]
- */
-
-/**
- * @returns {AuthContextValue}
- */
 export function useAuth() {
   const context = useContext(AuthContext);
 
