@@ -1,8 +1,16 @@
+import type { ReactNode } from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "@hooks/useAuth";
 
-export function ProtectedRoute({ children }) {
-  const { loading, session } = useAuth();
+interface ProtectedRouteProps {
+  children?: ReactNode;
+}
+
+export function ProtectedRoute({ children }: ProtectedRouteProps) {
+  const { loading, session } = useAuth() as {
+    loading: boolean;
+    session: unknown;
+  };
   const location = useLocation();
 
   if (loading) {
