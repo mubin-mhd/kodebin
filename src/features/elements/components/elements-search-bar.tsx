@@ -23,7 +23,7 @@ export function ElementsSearchBar({ value, onChange }: Props) {
   }, [debounced]);
 
   return (
-    <label className="flex items-center gap-3 rounded-2xl bg-bg-surface px-5 py-4 text-text-secondary focus-within:shadow-md">
+    <label className="flex border border-text-primary items-center gap-3 rounded-md bg-[#888] px-5 py-4 text-text-secondary focus-within:shadow-md">
       <SearchIcon />
       <span className="sr-only">Search components</span>
       <input
@@ -31,7 +31,7 @@ export function ElementsSearchBar({ value, onChange }: Props) {
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
         placeholder="Search components..."
-        className="w-full bg-transparent text-lg text-text-primary outline-none placeholder:text-text-tertiary"
+        className="w-full bg-transparent text-lg text-text-primary outline-none placeholder:text-text-primary"
       />
     </label>
   );

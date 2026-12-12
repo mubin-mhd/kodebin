@@ -32,16 +32,6 @@ const FEATURE_CARDS = [
     href: "/performance-analyzer",
   },
   {
-    title: "Dev Tips & Guides",
-    description:
-      "Learn how to optimize your website with step-by-step fun learning tutorials and real case studies.",
-    Icon: BookIcon,
-    iconWrapClass: "bg-purple-500/10 text-purple-400",
-    linkClass: "text-purple-400 hover:text-purple-300",
-    linkLabel: "Read Tutorials",
-    href: "/deep-dive",
-  },
-  {
     title: "Elements",
     description:
       "Browse a curated collection of web components and elements that you can use to build your site faster.",
@@ -50,6 +40,16 @@ const FEATURE_CARDS = [
     linkClass: "text-warning-500 hover:text-warning-300",
     linkLabel: "Browse Elements",
     href: "/elements",
+  },
+  {
+    title: "Dev Tips & Guides",
+    description:
+      "Learn how to optimize your website with step-by-step fun learning tutorials and real case studies.",
+    Icon: BookIcon,
+    iconWrapClass: "bg-purple-500/10 text-purple-400",
+    linkClass: "text-purple-400 hover:text-purple-300",
+    linkLabel: "Read Tutorials",
+    href: "/deep-dive",
   },
 ];
 
@@ -110,6 +110,15 @@ export function HomePage() {
                 variant="primary"
               >
                 Check Your Website Now
+              </Button>
+              <Button
+                onClick={() => navigate("/elements")}
+                size="lg"
+                type="button"
+                variant="primary"
+                className="bg-warning-500"
+              >
+                Browse Elements
               </Button>
             </div>
           </div>

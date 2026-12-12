@@ -15,6 +15,7 @@ import {
   type TabKey,
 } from "@features/elements/components/elements-type-tabs";
 import { FavoritesIcon } from "@shared/ui/icons/favorite-icon";
+import HeroCard from "@shared/ui/organisms/hero-card/hero-card";
 
 const TYPE_BY_TAB: Record<TabKey, ElementType | null> = {
   all: null,
@@ -90,55 +91,32 @@ export function ElementsPage() {
       containerClassName="bg-bg-muted min-h-svh h-full"
     >
       <div className="mx-auto max-w-[1440px] sm:px-8">
-        <header className="mb-8">
-          <div className="flex items-start justify-between gap-4">
-            <h1 className="text-4xl font-bold text-text-primary">
-              Build interfaces <p>With atomic design</p>
-            </h1>
-            <div className="flex shrink-0 gap-2">
-              {isAdmin ? (
-                <Link
-                  to="/elements/admin"
-                  className="rounded-xl border border-border-subtle px-4 py-2 text-sm text-action-primary hover:text-action-primary-hover"
-                >
-                  Manage
-                </Link>
-              ) : null}
-              <Link
-                to="/elements/favorites"
-                className="rounded-xl border border-border-subtle px-4 py-2 text-sm text-text-secondary hover:text-text-primary"
-              >
-                Favorites
-              </Link>
-            </div>
-          </div>
-          <p className="mt-3 text-lg text-text-secondary">
-            Explore reusable UI components, patterns, and ready-to-use source
-            code.
-          </p>
+        <header className="mb-4 sm:mb-0">
+          <HeroCard />
 
-          <div className="mt-6 space-y-4">
+          <div className="mt-6 mb-4 space-y-4">
             <ElementsSearchBar
               value={q}
               onChange={(value) => updateParams({ q: value, page: null })}
             />
-            <ElementsTypeTabs
-              value={tab}
-              onChange={(key) =>
-                updateParams({ type: key === "all" ? null : key, page: null })
-              }
-            />
+            <div className="flex justify-between items-start">
+              <ElementsTypeTabs
+                value={tab}
+                onChange={(key) =>
+                  updateParams({ type: key === "all" ? null : key, page: null })
+                }
+              />
+              <div className="flex shrink-0 gap-2">
+                <Link
+                  to="/elements/favorites"
+                  className="rounded-md bg-gray-50 px-4 py-2 text-sm text-slate-600 shadow-sm transition hover:bg-slate-50 hover:text-slate-900"
+                >
+                  <FavoritesIcon className="h-8 w-8 font-semibold text-slate-800" />
+                </Link>
+              </div>
+            </div>
           </div>
         </header>
-
-        <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-2xl font-semibold text-text-primary">
-            Explore Elements
-          </h2>
-          <span className="text-text-secondary">
-            {total} {total === 1 ? "component" : "components"}
-          </span>
-        </div>
 
         {isLoading ? (
           <GridSkeleton />

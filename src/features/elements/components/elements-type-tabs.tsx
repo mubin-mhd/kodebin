@@ -30,10 +30,10 @@ export function ElementsTypeTabs({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(tab.key)}
-            className={`rounded-xl px-5 py-3 text-base font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-action-primary ${
+            className={`rounded-md px-5 py-3 text-base font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-action-primary ${
               active
                 ? "bg-action-primary text-white"
-                : "bg-bg-surface text-text-primary hover:bg-bg-muted/70"
+                : "bg-gray-50 text-bg-surface hover:bg-bg-muted/70"
             }`}
           >
             {tab.label}

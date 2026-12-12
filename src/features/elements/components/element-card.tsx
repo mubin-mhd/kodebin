@@ -12,7 +12,7 @@ export function ElementCard({ item }: { item: ElementItem }) {
         to={`/elements/${item.slug}`}
         className="group block rounded-2xl border border-border-subtle p-0 transition-colors hover:border-action-primary/40"
       >
-        <div className="h-96 overflow-hidden rounded-lg">
+        <div className="h-96 overflow-hidden rounded-lg bg-gray-50">
           <ElementPreview
             html={item.htmlCode}
             css={item.cssCode}
